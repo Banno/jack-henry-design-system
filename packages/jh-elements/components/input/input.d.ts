@@ -117,6 +117,11 @@ export class JhInput extends JhElement {
         name: {
             type: StringConstructor;
         };
+        noValidate: {
+            type: BooleanConstructor;
+            attribute: string;
+            reflect: boolean;
+        };
         pattern: {
             type: StringConstructor;
         };
@@ -251,6 +256,12 @@ export class JhInput extends JhElement {
      * @type {string | null}
      */
     name: string | null;
+    /**
+     * Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    noValidate: boolean;
     /**
      * Sets the pattern attribute on the input field.
      * @type {string | null}

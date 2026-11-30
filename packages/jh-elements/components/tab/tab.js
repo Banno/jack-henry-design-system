@@ -58,14 +58,9 @@ export class JhTab extends JhElement {
         cursor: default;
       }
       .tab-wrapper {
-        box-sizing: border-box;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: var(--jh-dimension-200);
         height: var(--jh-tab-size, var(--jh-dimension-1000));
+        gap: var(--jh-dimension-200);
         padding: 0 var(--jh-dimension-400);
-        white-space: nowrap;
         font-family: var(--jh-font-body-medium-1-font-family);
         font-weight: var(--jh-font-body-medium-1-font-weight);
         font-size: var(--jh-font-body-medium-1-font-size);
@@ -73,6 +68,11 @@ export class JhTab extends JhElement {
         border-width: var(--jh-border-action-width);
         border-style: var(--jh-border-action-style);
         transition: background-color ease 0.2s;
+        box-sizing: border-box;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        white-space: nowrap;
 
         /* enabled */
         background-color: var(
@@ -94,8 +94,8 @@ export class JhTab extends JhElement {
       }
       /* icon-only tab with a single icon */
       .tab-wrapper.single-icon {
-        padding: 0;
         width: var(--jh-tab-size, var(--jh-dimension-1000));
+        padding: 0;
       }
       :host([size='small']) .tab-wrapper.single-icon {
         width: var(--jh-tab-size, var(--jh-dimension-800));
@@ -179,16 +179,16 @@ export class JhTab extends JhElement {
 
       /* selected indicator, independent of the state styling above */
       :host([selected])::after {
+        background-color: var(
+          --jh-tab-color-border-selected,
+          var(--jh-border-selected-color)
+        );
+        height: var(--jh-dimension-50);
         content: '';
         position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
-        height: var(--jh-dimension-50);
-        background-color: var(
-          --jh-tab-color-border-selected,
-          var(--jh-border-selected-color)
-        );
         pointer-events: none;
       }
     `;

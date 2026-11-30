@@ -28,6 +28,7 @@ const disableControls = {
   checked: { control: { disable: true } },
   disabled: { control: { disable: true } },
   required: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   'show-indicator': { control: { disable: true } },
   indeterminate: { control: { disable: true } },
 };
@@ -91,6 +92,9 @@ export default {
     required: {
       control: 'boolean', 
     },
+    novalidate: {
+      control: 'boolean',
+    },
     'show-indicator': {
       control: 'boolean',
     },
@@ -145,6 +149,7 @@ export const Playground = {
         name=${args.name}
         value=${args.value}
         ?required=${args.required}
+        ?novalidate=${args.novalidate}
         ?show-indicator=${args['show-indicator']}
         accessible-label=${args['accessible-label']}
         ?checked=${args.checked}
@@ -161,6 +166,7 @@ Playground.args = {
   indeterminate: false,
   label: 'Label',
   required: false,
+  novalidate: false,
   'show-indicator': false,
   'helper-text': 'Helper text',
   invalid: false,

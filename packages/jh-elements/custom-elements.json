@@ -1476,6 +1476,18 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "orientation",
               "privacy": "public",
               "type": {
@@ -1595,6 +1607,16 @@
               "default": "null",
               "fieldName": "maxRequired",
               "attribute": "max-required"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-indicator",
@@ -2015,6 +2037,18 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "required",
               "privacy": "public",
               "type": {
@@ -2115,6 +2149,16 @@
               "default": "null",
               "fieldName": "errorText",
               "attribute": "error-text"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-indicator",
@@ -3348,6 +3392,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -3707,6 +3767,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -4599,6 +4673,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -5165,6 +5255,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -6216,6 +6320,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -6511,6 +6631,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -7268,6 +7402,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -7580,6 +7730,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -8472,6 +8636,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -9038,6 +9218,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -9700,6 +9894,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -10266,6 +10476,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -11284,6 +11508,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -11624,6 +11864,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -12264,6 +12518,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -12830,6 +13100,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -13556,6 +13840,18 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -13786,6 +14082,16 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-char-count",
@@ -15594,6 +15900,18 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "orientation",
               "privacy": "public",
               "type": {
@@ -15693,6 +16011,16 @@
               "default": "null",
               "fieldName": "helperText",
               "attribute": "helper-text"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-indicator",
@@ -16981,6 +17309,22 @@
             },
             {
               "kind": "field",
+              "name": "noValidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -17344,6 +17688,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "noValidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"

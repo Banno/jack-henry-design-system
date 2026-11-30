@@ -26,8 +26,6 @@ export class JhTabPanel extends JhElement {
   static get styles() {
     return css`
       :host {
-        display: block;
-        box-sizing: border-box;
         padding-top: var(--jh-tab-panel-space-padding-top, var(--jh-dimension-400));
         padding-right: var(--jh-tab-panel-space-padding-right, var(--jh-dimension-400));
         padding-bottom: var(--jh-tab-panel-space-padding-bottom, var(--jh-dimension-400));
@@ -41,6 +39,8 @@ export class JhTabPanel extends JhElement {
         font-size: var(--jh-font-body-regular-1-font-size);
         line-height: var(--jh-font-body-regular-1-line-height);
         overflow-wrap: break-word;
+        display: block;
+        box-sizing: border-box;
       }
       :host([hidden]) {
         display: none;

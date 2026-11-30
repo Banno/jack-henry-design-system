@@ -13,6 +13,7 @@
  *   value?: string | null,
  *   checked?: boolean,
  *   required?: boolean,
+ *   noValidate?: boolean,
  *   maxlength?: number,
  *   minlength?: number,
  *   pattern?: string,
@@ -51,6 +52,10 @@ const isSet = (val) => val !== undefined && val !== null && val !== '';
  *
  * Pass `{ isCheckable: true }` for single checkable controls (e.g. checkbox) so that
  * `required` is satisfied by the host's `checked` state rather than its `value`.
+ *
+ * Hosts that expose a reactive `noValidate` property let consumers opt out of the built-in validation. While `noValidate` is
+ * true the controller does not run any rules, leaves the host's `invalid` state
+ * untouched, and clears its own validity flags so the form is never blocked by them.
  *
  * @example
  * export class JhInput extends JhElement {
@@ -137,6 +142,9 @@ class ValidationController {
 
   /** @param {FocusEvent} event */
   #handleFocusOut = (event) => {
+    if (this.#clearIfOptedOut()) {
+      return;
+    }
     // check that focus has truly left the control/group before validating
     if ((event.relatedTarget && !this.host.contains(/** @type {Node} */ (event.relatedTarget))) || !event.relatedTarget) {
       if (this.#isGroupControl) {
@@ -166,6 +174,24 @@ class ValidationController {
 
   hostDisconnected() {
     this.host.removeEventListener('focusout', this.#handleFocusOut);
+  }
+
+  hostUpdated() {
+    this.#clearIfOptedOut();
+  }
+
+  /**
+   * Drops any validity flags set before the consumer opted out.
+   * @returns {boolean} whether validation is opted out
+   */
+  #clearIfOptedOut() {
+    if (!this.host.noValidate) {
+      return false;
+    }
+    if (this.#internals && !this.#internals.validity.valid) {
+      this.#internals.setValidity({});
+    }
+    return true;
   }
 
   // #internals is only ever read after hostConnected has run
@@ -218,6 +244,10 @@ class ValidationController {
 
   /** @param {Array<{ condition: () => unknown, type: string }>} rules */
   #runValidationRules(rules) {
+    if (this.#clearIfOptedOut()) {
+      return;
+    }
+
     let failedRules = rules.filter((rule) => rule.condition());
 
     if (failedRules.length > 0) {

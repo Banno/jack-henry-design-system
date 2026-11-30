@@ -66,7 +66,7 @@ The tab group makes use of suggested content related dependencies.
   <tbody>
     <tr>
       <td><code>Tab</code></td>
-      <td>Moves focus into the tab list, onto the selected tab.</td>
+      <td>Moves focus into the tab list, onto the selected tab; pressing Tab while a tab has focus moves focus into the tab panel.</td>
     </tr>
     <tr>
       <td><code>Right Arrow</code></td>
@@ -98,14 +98,14 @@ The following success criteria are of concern:
 - To satisfy [WCAG 1.3.1 Information and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) and [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html):
   - the tabs are contained in an element with the `tablist` role.
   - each `jh-tab` has the `tab` role and each `jh-tab-panel` has the `tabpanel` role.
-- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), the `accessible-label` attribute sets an `aria-label` on the tab list.
-- To satisfy [WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard), the arrow keys move focus between tabs and Enter or Escape can be used to select a tab. The tab panel is reached by pressing Tab after selecting a tab.
+- To satisfy [WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard), arrow keys move focus between tabs, Enter or Escape selects a tab, and Tab moves focus to the tab panel.
 - To satisfy [WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible), the focus indicator is visible when a tab or the tab panel receives keyboard focus.
+- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), the `accessible-label` attribute sets an `aria-label` on the tab list.
 
 ### Author Guidance
 
-- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), set an `accessible-label` that describes the set of tabs, for example "Account".
 - To satisfy [WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard), make sure interactive content in a tab panel can be reached with the keyboard.
+- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), set an `accessible-label` that describes the set of tabs, for example "Account".
 
 ## Component API
 

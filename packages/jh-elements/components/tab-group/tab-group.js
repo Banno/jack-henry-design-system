@@ -47,31 +47,31 @@ export class JhTabGroup extends JhElement {
         min-width: 0;
       }
       .nav {
+        gap: var(--jh-dimension-200);
         display: flex;
         align-items: flex-start;
-        gap: var(--jh-dimension-200);
       }
       .tab-list-wrapper {
-        box-sizing: border-box;
-        flex: 1 1 0;
-        min-width: 0;
-        border-bottom-style: var(--jh-border-decorative-style);
-        border-bottom-width: var(--jh-border-decorative-width);
         border-bottom-color: var(
           --jh-tab-group-list-color-border,
           var(--jh-border-decorative-color)
         );
+        border-bottom-style: var(--jh-border-decorative-style);
+        border-bottom-width: var(--jh-border-decorative-width);
+        box-sizing: border-box;
+        flex: 1 1 0;
+        min-width: 0;
       }
       .tab-list {
         /* the padding keeps the tabs' focus outline from being clipped by the overflow, the negative margin cancels its effect on layout */
         --tab-list-inset: var(--jh-dimension-100);
-        overflow: hidden;
         padding: var(--tab-list-inset);
         margin: calc(-1 * var(--tab-list-inset));
+        overflow: hidden;
       }
       .tabs {
-        display: flex;
         gap: var(--jh-dimension-200);
+        display: flex;
         width: max-content;
         min-width: 100%;
       }

@@ -141,15 +141,14 @@ export class JhSelect extends JhInput {
           --jh-list-item-size-height: var(--jh-select-item-size-height);
           --jh-list-item-space-padding-right: var(--jh-select-item-space-padding-right);
           --jh-list-item-space-padding-left: var(--jh-select-item-space-padding-left);
-          --jh-list-item-color-text: var(--jh-select-item-color-text);
-          --jh-list-item-color-background: var(--jh-select-item-color-background);
+          --jh-list-item-color-text-primary-enabled: var(--jh-select-item-color-text);
+          --jh-list-item-color-background-enabled: var(--jh-select-item-color-background);
           --jh-list-item-color-background-focus: var(--jh-select-item-color-background-focus);
           --jh-list-item-color-focus: var(--jh-select-item-color-focus);
           --jh-list-item-color-background-hover: var(--jh-select-item-color-background-hover);
           --jh-list-item-color-background-active: var(--jh-select-item-color-background-active);
           --jh-list-item-color-background-selected: var(--jh-select-item-color-background-selected);
           --jh-list-item-color-border-selected: var(--jh-select-item-color-border-selected);
-          --jh-select-item-space-padding-left-indent: var(--jh-dimension-200);
           display: block;
           position: relative;
           width: 100%;

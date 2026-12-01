@@ -178,9 +178,8 @@ export class JhRadioGroup extends JhElement {
         type: Boolean,
         reflect: true,
       },
-      noValidate: {
+      novalidate: {
         type: Boolean,
-        attribute: 'novalidate',
         reflect: true,
       },
       orientation: {
@@ -248,7 +247,7 @@ export class JhRadioGroup extends JhElement {
      * @attr novalidate
      * @type {boolean}
      */
-    this.noValidate = false;
+    this.novalidate = false;
     /**
      * Determines the orientation of the radio group.
      * @type { 'vertical' | 'horizontal' }

@@ -469,9 +469,8 @@ export class JhCheckbox extends JhElement {
       name: {
         type: String,
       },
-      noValidate: {
+      novalidate: {
         type: Boolean,
-        attribute: 'novalidate',
         reflect: true,
       },
       required: {
@@ -536,7 +535,7 @@ export class JhCheckbox extends JhElement {
      * @attr novalidate
      * @type {boolean}
      */
-    this.noValidate = false;
+    this.novalidate = false;
     /**
      * Indicates a selection is required.
      * @type {boolean}

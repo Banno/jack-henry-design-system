@@ -546,7 +546,7 @@
                 "type": "boolean"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -737,7 +737,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -1441,7 +1441,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -1871,7 +1871,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -2353,7 +2353,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -2835,7 +2835,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -3270,7 +3270,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -3705,7 +3705,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -4216,7 +4216,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -4642,7 +4642,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -5077,7 +5077,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -5779,7 +5779,7 @@
                 "type": "boolean"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
@@ -6355,7 +6355,7 @@
                 "type": "string | null"
               },
               {
-                "name": "noValidate",
+                "name": "novalidate",
                 "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },

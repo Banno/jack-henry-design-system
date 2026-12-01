@@ -117,9 +117,8 @@ export class JhInput extends JhElement {
         name: {
             type: StringConstructor;
         };
-        noValidate: {
+        novalidate: {
             type: BooleanConstructor;
-            attribute: string;
             reflect: boolean;
         };
         pattern: {
@@ -261,7 +260,7 @@ export class JhInput extends JhElement {
      * @attr novalidate
      * @type {boolean}
      */
-    noValidate: boolean;
+    novalidate: boolean;
     /**
      * Sets the pattern attribute on the input field.
      * @type {string | null}

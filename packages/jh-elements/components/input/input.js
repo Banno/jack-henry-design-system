@@ -415,7 +415,7 @@ export class JhInput extends JhElement {
       maxlength: { type: Number },
       minlength: { type: Number },
       name: { type: String },
-      noValidate: { type: Boolean, attribute: 'novalidate', reflect: true },
+      novalidate: { type: Boolean, reflect: true },
       pattern: { type: String },
       prefix: { type: String },
       readonly: { type: Boolean },
@@ -535,7 +535,7 @@ export class JhInput extends JhElement {
      * @attr novalidate
      * @type {boolean}
      */
-    this.noValidate = false;
+    this.novalidate = false;
     /**
      * Sets the pattern attribute on the input field.
      * @type {string | null}

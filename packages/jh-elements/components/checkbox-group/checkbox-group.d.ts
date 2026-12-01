@@ -63,9 +63,8 @@ export class JhCheckboxGroup extends JhElement {
             type: BooleanConstructor;
             reflect: boolean;
         };
-        noValidate: {
+        novalidate: {
             type: BooleanConstructor;
-            attribute: string;
             reflect: boolean;
         };
         orientation: {
@@ -133,7 +132,7 @@ export class JhCheckboxGroup extends JhElement {
      * @attr novalidate
      * @type {boolean}
      */
-    noValidate: boolean;
+    novalidate: boolean;
     /**
      * Determines the orientation of the checkbox group.
      * @type { 'vertical' | 'horizontal' }

@@ -9832,6 +9832,10 @@
           "description": "The list item text color. Defaults to `--jh-color-content-primary-enabled`."
         },
         {
+          "name": "--jh-select-item-color-background-enabled",
+          "description": "The list item background color. Defaults to `transparent`."
+        },
+        {
           "name": "--jh-select-item-color-background",
           "description": "The list item background color. Defaults to `transparent`."
         },

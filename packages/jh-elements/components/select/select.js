@@ -48,6 +48,7 @@ import { JhFilter } from './filtering.js';
  * @cssprop --jh-select-item-space-padding-right - The list item right padding. Defaults to `--jh-dimension-600`.
  * @cssprop --jh-select-item-space-padding-left - The list item left padding. Defaults to `--jh-dimension-600`.
  * @cssprop --jh-select-item-color-text - The list item text color. Defaults to `--jh-color-content-primary-enabled`.
+ * @cssprop --jh-select-item-color-background-enabled - The list item background color. Defaults to `transparent`.
  * @cssprop --jh-select-item-color-background - The list item background color. Defaults to `transparent`.
  * @cssprop --jh-select-item-color-background-focus - The list item background color when focused. Defaults to `--jh-color-container-primary-hover`.
  * @cssprop --jh-select-item-color-focus - The list item outline color when focused. Defaults to `--jh-border-focus-color`.
@@ -142,7 +143,10 @@ export class JhSelect extends JhInput {
           --jh-list-item-space-padding-right: var(--jh-select-item-space-padding-right);
           --jh-list-item-space-padding-left: var(--jh-select-item-space-padding-left);
           --jh-list-item-color-text-primary-enabled: var(--jh-select-item-color-text);
-          --jh-list-item-color-background-enabled: var(--jh-select-item-color-background);
+          --jh-list-item-color-background-enabled: var(
+            --jh-select-item-color-background-enabled,
+            var(--jh-select-item-color-background)
+          );
           --jh-list-item-color-background-focus: var(--jh-select-item-color-background-focus);
           --jh-list-item-color-focus: var(--jh-select-item-color-focus);
           --jh-list-item-color-background-hover: var(--jh-select-item-color-background-hover);

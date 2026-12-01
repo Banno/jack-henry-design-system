@@ -16241,7 +16241,12 @@
             },
             {
               "description": "The list item background color. Defaults to `transparent`.",
-              "name": "--jh-select-item-color-background"
+              "name": "--jh-select-item-color-background-enabled"
+            },
+            {
+              "description": "The list item background color. Defaults to `transparent`.",
+              "name": "--jh-select-item-color-background",
+              "deprecatedMessage": "Use `--jh-select-item-color-background-enabled` instead."
             },
             {
               "description": "The list item background color when focused. Defaults to `--jh-color-container-primary-hover`.",

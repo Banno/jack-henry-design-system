@@ -12,7 +12,7 @@ export type ValidationControllerHost = ReactiveControllerHost &
     value?: string | null;
     checked?: boolean;
     required?: boolean;
-    noValidate?: boolean;
+    novalidate?: boolean;
     maxlength?: number;
     minlength?: number;
     pattern?: string;

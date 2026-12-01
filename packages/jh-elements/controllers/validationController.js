@@ -13,7 +13,7 @@
  *   value?: string | null,
  *   checked?: boolean,
  *   required?: boolean,
- *   noValidate?: boolean,
+ *   novalidate?: boolean,
  *   maxlength?: number,
  *   minlength?: number,
  *   pattern?: string,
@@ -53,7 +53,7 @@ const isSet = (val) => val !== undefined && val !== null && val !== '';
  * Pass `{ isCheckable: true }` for single checkable controls (e.g. checkbox) so that
  * `required` is satisfied by the host's `checked` state rather than its `value`.
  *
- * Hosts that expose a reactive `noValidate` property let consumers opt out of the built-in validation. While `noValidate` is
+ * Hosts that expose a reactive `novalidate` property let consumers opt out of the built-in validation. While `novalidate` is
  * true the controller does not run any rules, leaves the host's `invalid` state
  * untouched, and clears its own validity flags so the form is never blocked by them.
  *
@@ -185,7 +185,7 @@ class ValidationController {
    * @returns {boolean} whether validation is opted out
    */
   #clearIfOptedOut() {
-    if (!this.host.noValidate) {
+    if (!this.host.novalidate) {
       return false;
     }
     if (this.#internals && !this.#internals.validity.valid) {

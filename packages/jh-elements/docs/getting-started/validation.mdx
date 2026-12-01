@@ -123,7 +123,7 @@ When the parent `<form>` is reset, design system form controls automatically:
 
 ### Opting Out of Built-In Validation
 
-If your application provides its own validation, add the `novalidate` attribute (or set the `noValidate` property) on the form control to disable the built-in validation:
+If your application provides its own validation, add the `novalidate` attribute (or set the `novalidate` property) on the form control to disable the built-in validation:
 
 ```html
 <jh-input label="Username" required novalidate></jh-input>
@@ -152,7 +152,7 @@ Once added, the controller:
 - Reads the same [validation properties](#validation-properties) from the host (e.g. `required`, `minlength`, `min-required`).
 - Runs validation on `focusout`, once focus has truly left the control (or, for groups, left the whole group).
 - On failure, sets the host's `invalid` property, updates its `ElementInternals` validity state, and dispatches the same `jh-invalid` event, so consumers can handle errors from your component the same way they would for design system components.
-- Skips validation entirely while the host's `noValidate` property is `true`. To support [opting out](#opting-out-of-built-in-validation) in your component, declare `noValidate: { type: Boolean, attribute: 'novalidate', reflect: true }`.
+- Skips validation entirely while the host's `novalidate` property is `true`. To support [opting out](#opting-out-of-built-in-validation) in your component, declare `novalidate: { type: Boolean, reflect: true }`.
 
 ### Host Requirements
 

@@ -10177,6 +10177,10 @@
           "description": "The tab height. Defaults to `--jh-dimension-800` when `size=\"small\"` and `--jh-dimension-1000` when `size=\"medium\"`."
         },
         {
+          "name": "--jh-tab-border-radius",
+          "description": "The tab border-radius. Defaults to `0`."
+        },
+        {
           "name": "--jh-tab-color-background-enabled",
           "description": "The tab background-color when enabled. Defaults to `transparent`."
         },

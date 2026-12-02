@@ -17944,6 +17944,10 @@
               "name": "--jh-tab-size"
             },
             {
+              "description": "The tab border-radius. Defaults to `0`.",
+              "name": "--jh-tab-border-radius"
+            },
+            {
               "description": "The tab background-color when enabled. Defaults to `transparent`.",
               "name": "--jh-tab-color-background-enabled"
             },

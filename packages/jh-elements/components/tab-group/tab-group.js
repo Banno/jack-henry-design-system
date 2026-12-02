@@ -18,7 +18,21 @@ import { JhElement } from '../element/element.js';
  *
  * [Tab Group Storybook Documentation](https://main--68f8e6a25b256d0ef89b13e6.chromatic.com/?path=/docs/components-tab-tab-group--docs)
  * 
- * @cssprop --jh-tab-group-list-color-border - The color of the border below the tab list. Defaults to `--jh-border-decorative-color`.
+ * @cssprop --jh-tab-group-list-color-border - The color of the border below the tab list and overflow controls. Defaults to `--jh-border-decorative-color`.
+ * @cssprop --jh-tab-border-radius - The border-radius shared by the tabs and the overflow controls. Defaults to `0`.
+ * @cssprop --jh-tab-group-nav-button-color-background-enabled - The overflow control background-color when enabled. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-color-border-enabled - The overflow control border-color when enabled. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-icon-color-fill-enabled - The overflow control icon color when enabled. Defaults to `--jh-color-content-brand-enabled`.
+ * @cssprop --jh-tab-group-nav-button-color-background-focus - The overflow control background-color when in focus. Defaults to `--jh-color-container-brand-hover`.
+ * @cssprop --jh-tab-group-nav-button-color-border-focus - The overflow control border-color when in focus. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-icon-color-fill-focus - The overflow control icon color when in focus. Defaults to `--jh-color-content-brand-hover`.
+ * @cssprop --jh-tab-group-nav-button-color-focus - The overflow control outline when it receives keyboard focus. Defaults to `--jh-border-focus-color`.
+ * @cssprop --jh-tab-group-nav-button-color-background-hover - The overflow control background-color when hovered. Defaults to `--jh-color-container-brand-hover`.
+ * @cssprop --jh-tab-group-nav-button-color-border-hover - The overflow control border-color when hovered. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-icon-color-fill-hover - The overflow control icon color when hovered. Defaults to `--jh-color-content-brand-hover`.
+ * @cssprop --jh-tab-group-nav-button-color-background-active - The overflow control background-color when active. Defaults to `--jh-color-container-brand-active`.
+ * @cssprop --jh-tab-group-nav-button-color-border-active - The overflow control border-color when active. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-icon-color-fill-active - The overflow control icon color when active. Defaults to `--jh-color-content-brand-active`.
  *
  * @slot default - Use to insert `jh-tab-panel` elements. Each panel is matched to the tab in the same position.
  * @slot jh-tab-group-tabs - Use to insert `jh-tab` elements.
@@ -49,15 +63,15 @@ export class JhTabGroup extends JhElement {
       .nav {
         gap: var(--jh-dimension-200);
         display: flex;
-        align-items: flex-start;
-      }
-      .tab-list-wrapper {
+        align-items: center;
         border-bottom-color: var(
           --jh-tab-group-list-color-border,
           var(--jh-border-decorative-color)
         );
         border-bottom-style: var(--jh-border-decorative-style);
         border-bottom-width: var(--jh-border-decorative-width);
+      }
+      .tab-list-wrapper {
         box-sizing: border-box;
         flex: 1 1 0;
         min-width: 0;
@@ -79,6 +93,33 @@ export class JhTabGroup extends JhElement {
       /* overflow controls: jh-button, pointer-only. Only rendered while the tabs overflow. */
       .nav-control {
         flex: none;
+        --jh-button-border-radius: var(--jh-tab-border-radius, 0);
+        --jh-button-color-background-tertiary-enabled: var(
+          --jh-tab-group-nav-button-color-background-enabled);
+        --jh-button-color-border-tertiary-enabled: var(
+          --jh-tab-group-nav-button-color-border-enabled);
+        --jh-button-icon-color-fill-tertiary-enabled: var(
+          --jh-tab-group-nav-button-icon-color-fill-enabled);
+        --jh-button-color-background-tertiary-focus: var(
+          --jh-tab-group-nav-button-color-background-focus);
+        --jh-button-color-border-tertiary-focus: var(
+          --jh-tab-group-nav-button-color-border-focus);
+        --jh-button-icon-color-fill-tertiary-focus: var(
+          --jh-tab-group-nav-button-icon-color-fill-focus);
+        --jh-button-color-background-tertiary-hover: var(
+          --jh-tab-group-nav-button-color-background-hover);
+        --jh-button-color-border-tertiary-hover: var(
+          --jh-tab-group-nav-button-color-border-hover);
+        --jh-button-icon-color-fill-tertiary-hover: var(
+          --jh-tab-group-nav-button-icon-color-fill-hover);
+        --jh-button-color-background-tertiary-active: var(
+          --jh-tab-group-nav-button-color-background-active);
+        --jh-button-color-border-tertiary-active: var(
+          --jh-tab-group-nav-button-color-border-active);
+        --jh-button-icon-color-fill-tertiary-active: var(
+          --jh-tab-group-nav-button-icon-color-fill-active);
+        --jh-button-color-focus: var(
+          --jh-tab-group-nav-button-color-focus);
       }
     `;
   }
@@ -88,6 +129,10 @@ export class JhTabGroup extends JhElement {
       accessibleLabel: {
         type: String,
         attribute: 'accessible-label',
+      },
+      size: {
+        type: String,
+        reflect: true,
       },
       _overflowing: {
         type: Boolean,
@@ -104,6 +149,11 @@ export class JhTabGroup extends JhElement {
      * @type {string | null}
      */
     this.accessibleLabel = null;
+    /**
+     * Sets the size of the overflow controls.
+     * @type {'small' | 'medium'}
+     */
+    this.size = 'medium';
     /** @internal @type {boolean} */
     this._overflowing = false;
 
@@ -353,6 +403,7 @@ export class JhTabGroup extends JhElement {
         tabindex="-1"
         aria-hidden="true"
         appearance="tertiary"
+        size=${this.size}
         @mousedown=${(e) => e.preventDefault()}
         @click=${() => this.#scrollByTab(direction)}
       >

@@ -17958,6 +17958,14 @@
             {
               "description": "The default text color of the tab panel content. Defaults to `--jh-color-content-primary-enabled`.",
               "name": "--jh-tab-panel-color-text"
+            },
+            {
+              "description": "The tab panel background-color. Defaults to `transparent`.",
+              "name": "--jh-tab-panel-color-background-enabled"
+            },
+            {
+              "description": "The tab panel outline color when it receives keyboard focus. Defaults to `--jh-border-focus-color`.",
+              "name": "--jh-tab-panel-color-focus"
             }
           ],
           "slots": [

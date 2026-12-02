@@ -12,6 +12,8 @@
  * @cssprop --jh-tab-panel-space-padding-bottom - The bottom padding of the tab panel. Defaults to `--jh-dimension-400`.
  * @cssprop --jh-tab-panel-space-padding-left - The left padding of the tab panel. Defaults to `--jh-dimension-400`.
  * @cssprop --jh-tab-panel-color-text - The default text color of the tab panel content. Defaults to `--jh-color-content-primary-enabled`.
+ * @cssprop --jh-tab-panel-color-background-enabled - The tab panel background-color. Defaults to `transparent`.
+ * @cssprop --jh-tab-panel-color-focus - The tab panel outline color when it receives keyboard focus. Defaults to `--jh-border-focus-color`.
  *
  * @slot default - Use to insert the tab panel content.
  *

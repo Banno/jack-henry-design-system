@@ -10215,6 +10215,14 @@
           "description": "The default text color of the tab panel content. Defaults to `--jh-color-content-primary-enabled`."
         },
         {
+          "name": "--jh-tab-panel-color-background-enabled",
+          "description": "The tab panel background-color. Defaults to `transparent`."
+        },
+        {
+          "name": "--jh-tab-panel-color-focus",
+          "description": "The tab panel outline color when it receives keyboard focus. Defaults to `--jh-border-focus-color`."
+        },
+        {
           "name": "--jh-tab-size",
           "description": "The tab height. Defaults to `--jh-dimension-800` when `size=\"small\"` and `--jh-dimension-1000` when `size=\"medium\"`."
         },

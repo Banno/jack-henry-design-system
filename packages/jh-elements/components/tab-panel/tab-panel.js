@@ -17,6 +17,8 @@ import { JhElement } from '../element/element.js';
  * @cssprop --jh-tab-panel-space-padding-bottom - The bottom padding of the tab panel. Defaults to `--jh-dimension-400`.
  * @cssprop --jh-tab-panel-space-padding-left - The left padding of the tab panel. Defaults to `--jh-dimension-400`.
  * @cssprop --jh-tab-panel-color-text - The default text color of the tab panel content. Defaults to `--jh-color-content-primary-enabled`.
+ * @cssprop --jh-tab-panel-color-background-enabled - The tab panel background-color. Defaults to `transparent`.
+ * @cssprop --jh-tab-panel-color-focus - The tab panel outline color when it receives keyboard focus. Defaults to `--jh-border-focus-color`.
  *
  * @slot default - Use to insert the tab panel content.
  *
@@ -30,6 +32,10 @@ export class JhTabPanel extends JhElement {
         padding-right: var(--jh-tab-panel-space-padding-right, var(--jh-dimension-400));
         padding-bottom: var(--jh-tab-panel-space-padding-bottom, var(--jh-dimension-400));
         padding-left: var(--jh-tab-panel-space-padding-left, var(--jh-dimension-400));
+        background-color: var(
+          --jh-tab-panel-color-background-enabled,
+          transparent
+        );
         color: var(
           --jh-tab-panel-color-text,
           var(--jh-color-content-primary-enabled)
@@ -46,7 +52,10 @@ export class JhTabPanel extends JhElement {
         display: none;
       }
       :host(:focus-visible) {
-        outline-color: var(--jh-border-focus-color);
+        outline-color: var(
+          --jh-tab-panel-color-focus,
+          var(--jh-border-focus-color)
+        );
         outline-style: var(--jh-border-focus-style);
         outline-width: var(--jh-border-focus-width);
         outline-offset: calc(-1 * var(--jh-border-focus-width));

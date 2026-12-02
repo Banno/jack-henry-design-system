@@ -18298,8 +18298,64 @@
           "name": "JhTabGroup",
           "cssProperties": [
             {
-              "description": "The color of the border below the tab list. Defaults to `--jh-border-decorative-color`.",
+              "description": "The color of the border below the tab list and overflow controls. Defaults to `--jh-border-decorative-color`.",
               "name": "--jh-tab-group-list-color-border"
+            },
+            {
+              "description": "The border-radius shared by the tabs and the overflow controls. Defaults to `0`.",
+              "name": "--jh-tab-border-radius"
+            },
+            {
+              "description": "The overflow control background-color when enabled. Defaults to `transparent`.",
+              "name": "--jh-tab-group-nav-button-color-background-enabled"
+            },
+            {
+              "description": "The overflow control border-color when enabled. Defaults to `transparent`.",
+              "name": "--jh-tab-group-nav-button-color-border-enabled"
+            },
+            {
+              "description": "The overflow control icon color when enabled. Defaults to `--jh-color-content-brand-enabled`.",
+              "name": "--jh-tab-group-nav-button-icon-color-fill-enabled"
+            },
+            {
+              "description": "The overflow control background-color when in focus. Defaults to `--jh-color-container-brand-hover`.",
+              "name": "--jh-tab-group-nav-button-color-background-focus"
+            },
+            {
+              "description": "The overflow control border-color when in focus. Defaults to `transparent`.",
+              "name": "--jh-tab-group-nav-button-color-border-focus"
+            },
+            {
+              "description": "The overflow control icon color when in focus. Defaults to `--jh-color-content-brand-hover`.",
+              "name": "--jh-tab-group-nav-button-icon-color-fill-focus"
+            },
+            {
+              "description": "The overflow control outline when it receives keyboard focus. Defaults to `--jh-border-focus-color`.",
+              "name": "--jh-tab-group-nav-button-color-focus"
+            },
+            {
+              "description": "The overflow control background-color when hovered. Defaults to `--jh-color-container-brand-hover`.",
+              "name": "--jh-tab-group-nav-button-color-background-hover"
+            },
+            {
+              "description": "The overflow control border-color when hovered. Defaults to `transparent`.",
+              "name": "--jh-tab-group-nav-button-color-border-hover"
+            },
+            {
+              "description": "The overflow control icon color when hovered. Defaults to `--jh-color-content-brand-hover`.",
+              "name": "--jh-tab-group-nav-button-icon-color-fill-hover"
+            },
+            {
+              "description": "The overflow control background-color when active. Defaults to `--jh-color-container-brand-active`.",
+              "name": "--jh-tab-group-nav-button-color-background-active"
+            },
+            {
+              "description": "The overflow control border-color when active. Defaults to `transparent`.",
+              "name": "--jh-tab-group-nav-button-color-border-active"
+            },
+            {
+              "description": "The overflow control icon color when active. Defaults to `--jh-color-content-brand-active`.",
+              "name": "--jh-tab-group-nav-button-icon-color-fill-active"
             }
           ],
           "slots": [
@@ -18323,6 +18379,18 @@
               "description": "Sets an `aria-label` on the tab list to assist screen reader users.",
               "default": "null",
               "attribute": "accessible-label"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "description": "Sets the size of the overflow controls.",
+              "default": "'medium'",
+              "attribute": "size",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -18381,6 +18449,15 @@
               "default": "null",
               "fieldName": "accessibleLabel",
               "attribute": "accessible-label"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "description": "Sets the size of the overflow controls.",
+              "default": "'medium'",
+              "fieldName": "size"
             }
           ],
           "superclass": {

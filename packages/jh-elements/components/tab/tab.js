@@ -71,7 +71,7 @@ export class JhTab extends JhElement {
         border-radius: var(--jh-tab-border-radius, 0);
         transition: background-color ease 0.2s;
         box-sizing: border-box;
-        display: inline-flex;
+        display: flex;
         justify-content: center;
         align-items: center;
         white-space: nowrap;

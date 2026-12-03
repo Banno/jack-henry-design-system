@@ -38,6 +38,7 @@ Place the `<jh-tab>` in the `jh-tab-group-tabs` slot of the `jh-tab-group` compo
 
 - The selected tab displays an indicator below it. Avoid setting the `selected` property on more than one tab.
 - Disabled tabs cannot be focused or activated.
+- A disabled tab is never displayed or announced as selected: the selected indicator is hidden and `aria-selected` is `false`.
 
 ## Dependencies
 The tab component makes use of suggested content related dependencies.
@@ -60,7 +61,7 @@ The following success criteria are of concern:
 
 - To satisfy [WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard), tabs are activated with the `Enter` or `Space` keys. See `jh-tab-group` for arrow key navigation.
 - To satisfy [WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible), a focus indicator is displayed when a tab receives keyboard focus.
-- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), the `role` is set to `tab`, `aria-selected` reflects the `selected` property, and `aria-disabled` reflects the `disabled` property.
+- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), the `role` is set to `tab`, `aria-selected` reflects the `selected` property, and `aria-disabled` reflects the `disabled` property. 
 
 ### Author Guidance
 

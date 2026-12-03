@@ -6416,7 +6416,7 @@
             },
             {
               "name": "selected",
-              "description": "Whether the tab is selected.",
+              "description": "Whether the tab is selected. A disabled tab is not displayed or announced as selected.",
               "value": {
                 "type": "boolean",
                 "default": "false"
@@ -6461,7 +6461,7 @@
               },
               {
                 "name": "selected",
-                "description": "Whether the tab is selected.",
+                "description": "Whether the tab is selected. A disabled tab is not displayed or announced as selected.",
                 "type": "boolean"
               },
               {

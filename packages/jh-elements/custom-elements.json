@@ -18092,7 +18092,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the tab is selected.",
+              "description": "Whether the tab is selected. A disabled tab is not displayed or announced as selected.",
               "default": "false",
               "attribute": "selected",
               "reflects": true
@@ -18184,7 +18184,7 @@
               "type": {
                 "text": "boolean"
               },
-              "description": "Whether the tab is selected.",
+              "description": "Whether the tab is selected. A disabled tab is not displayed or announced as selected.",
               "default": "false",
               "fieldName": "selected"
             },

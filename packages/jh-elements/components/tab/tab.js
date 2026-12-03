@@ -179,8 +179,8 @@ export class JhTab extends JhElement {
         );
       }
 
-      /* selected indicator, independent of the state styling above */
-      :host([selected])::after {
+      /* selected indicator, independent of the state styling above; not shown when disabled */
+      :host([selected]:not([disabled]))::after {
         background-color: var(
           --jh-tab-color-border-selected,
           var(--jh-border-selected-color)
@@ -248,7 +248,7 @@ export class JhTab extends JhElement {
      */
     this.label = null;
     /**
-     * Whether the tab is selected.
+     * Whether the tab is selected. A disabled tab is not displayed or announced as selected.
      * @type {boolean}
      */
     this.selected = false;
@@ -297,8 +297,9 @@ export class JhTab extends JhElement {
    * @protected
    */
   updated(changedProperties) {
-    if (changedProperties.has('selected')) {
-      this.internals.ariaSelected = String(this.selected);
+    if (changedProperties.has('selected') || changedProperties.has('disabled')) {
+      // A disabled tab is never exposed as selected.
+      this.internals.ariaSelected = String(this.selected && !this.disabled);
     }
     if (changedProperties.has('disabled')) {
       this.internals.ariaDisabled = this.disabled ? 'true' : null;

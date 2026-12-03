@@ -69,7 +69,6 @@ export const Overview = {
       </jh-tab>
       <jh-tab label="Label" selected></jh-tab>
       <jh-tab label="Label" disabled></jh-tab>
-      <jh-tab label="Label" selected disabled></jh-tab>
     </div>
   `,
 };

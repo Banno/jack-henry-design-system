@@ -86,7 +86,7 @@ export class JhTab extends JhElement {
      */
     label: string | null;
     /**
-     * Whether the tab is selected.
+     * Whether the tab is selected. A disabled tab is not displayed or announced as selected.
      * @type {boolean}
      */
     selected: boolean;

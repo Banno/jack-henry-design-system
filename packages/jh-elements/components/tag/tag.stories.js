@@ -171,13 +171,10 @@ Link.argTypes = {
   dismissible: { control: { disable: true } },
   label: { control: { disable: true } },
   'dismiss-button-accessible-label': { control: { disable: true } },
+  'remove-on-dismiss': { control: { disable: true } },
   'tooltip-label': { control: { disable: true } },
 };
 
 Link.parameters = {
   styles: storyStyles,
 };
-
-
-
-

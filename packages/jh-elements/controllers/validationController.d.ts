@@ -12,6 +12,7 @@ export type ValidationControllerHost = ReactiveControllerHost &
     value?: string | null;
     checked?: boolean;
     required?: boolean;
+    novalidate?: boolean;
     maxlength?: number;
     minlength?: number;
     pattern?: string;
@@ -47,6 +48,7 @@ export class ValidationController implements ReactiveController {
 
   hostConnected(): void;
   hostDisconnected(): void;
+  hostUpdated(): void;
 
   readonly validity: ValidityState;
   readonly form: HTMLFormElement | null;

@@ -72,6 +72,7 @@ const disableControls = {
   label: { control: { disable: true } },
   name: { control: { disable: true } },
   'menu-position': { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   options: { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },

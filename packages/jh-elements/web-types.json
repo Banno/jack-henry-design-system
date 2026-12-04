@@ -443,6 +443,14 @@
               }
             },
             {
+              "name": "novalidate",
+              "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
               "name": "show-indicator",
               "description": "Adds a visual indicator next to the label. Indicates that a value is optional (by default) or required if the `required` property is also set. For the indicator to be displayed, the `label` property must also be set.",
               "value": {
@@ -551,6 +559,11 @@
                 "type": "boolean"
               },
               {
+                "name": "novalidate",
+                "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
+              },
+              {
                 "name": "orientation",
                 "description": "Determines the orientation of the checkbox group.",
                 "type": "'vertical' | 'horizontal'"
@@ -592,6 +605,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -727,6 +748,11 @@
                 "name": "name",
                 "description": "Sets the name of the checkbox data when submitted in a form.",
                 "type": "string | null"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
               },
               {
                 "name": "required",
@@ -1123,6 +1149,14 @@
               }
             },
             {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
               "name": "show-char-count",
               "description": "Displays a character counter at the bottom right corner below the input field.",
               "value": {
@@ -1420,6 +1454,11 @@
                 "type": "string | null"
               },
               {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
+              },
+              {
                 "name": "pattern",
                 "description": "Sets the pattern attribute on the input field.",
                 "type": "string | null"
@@ -1546,6 +1585,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -1837,6 +1884,11 @@
                 "type": "string | null"
               },
               {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
+              },
+              {
                 "name": "pattern",
                 "description": "Sets the pattern attribute on the input field.",
                 "type": "string | null"
@@ -1992,6 +2044,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -2306,6 +2366,11 @@
                 "type": "string | null"
               },
               {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
+              },
+              {
                 "name": "pattern",
                 "description": "Sets the pattern attribute on the input field.",
                 "type": "string | null"
@@ -2461,6 +2526,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -2775,6 +2848,11 @@
                 "type": "string | null"
               },
               {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
+              },
+              {
                 "name": "pattern",
                 "description": "Sets the pattern attribute on the input field.",
                 "type": "string | null"
@@ -2906,6 +2984,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -3195,6 +3281,11 @@
                 "name": "name",
                 "description": "Sets a name for the input control.",
                 "type": "string | null"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
               },
               {
                 "name": "pattern",
@@ -3331,6 +3422,14 @@
               }
             },
             {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
               "name": "show-char-count",
               "description": "Displays a character counter at the bottom right corner below the input field.",
               "value": {
@@ -3617,6 +3716,11 @@
                 "name": "name",
                 "description": "Sets a name for the input control.",
                 "type": "string | null"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
               },
               {
                 "name": "pattern",
@@ -3798,6 +3902,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -4117,6 +4229,11 @@
                 "type": "string | null"
               },
               {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
+              },
+              {
                 "name": "pattern",
                 "description": "Sets the pattern attribute on the input field.",
                 "type": "string | null"
@@ -4239,6 +4356,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -4528,6 +4653,11 @@
                 "name": "name",
                 "description": "Sets a name for the input control.",
                 "type": "string | null"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
               },
               {
                 "name": "pattern",
@@ -4664,6 +4794,14 @@
               }
             },
             {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
               "name": "show-char-count",
               "description": "Displays a character counter at the bottom right corner below the input field.",
               "value": {
@@ -4950,6 +5088,11 @@
                 "name": "name",
                 "description": "Sets a name for the input control.",
                 "type": "string | null"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
               },
               {
                 "name": "pattern",
@@ -5517,6 +5660,14 @@
               }
             },
             {
+              "name": "novalidate",
+              "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
+              }
+            },
+            {
               "name": "show-indicator",
               "description": "Adds a visual indicator next to the label. Indicates that a value is optional (by default) or required if the `required` property is also set. For the indicator to be displayed, the `label` property must also be set.",
               "value": {
@@ -5638,6 +5789,11 @@
               {
                 "name": "required",
                 "description": "Indicates a value is required.",
+                "type": "boolean"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
                 "type": "boolean"
               },
               {
@@ -5867,6 +6023,14 @@
               "value": {
                 "type": "string | null",
                 "default": "null"
+              }
+            },
+            {
+              "name": "novalidate",
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "value": {
+                "type": "boolean",
+                "default": "false"
               }
             },
             {
@@ -6202,6 +6366,11 @@
                 "name": "name",
                 "description": "Sets a name for the input control.",
                 "type": "string | null"
+              },
+              {
+                "name": "novalidate",
+                "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+                "type": "boolean"
               },
               {
                 "name": "pattern",

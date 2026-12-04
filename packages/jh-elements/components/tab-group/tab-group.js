@@ -61,15 +61,15 @@ export class JhTabGroup extends JhElement {
         min-width: 0;
       }
       .nav {
-        gap: var(--jh-dimension-200);
-        display: flex;
-        align-items: center;
         border-bottom-color: var(
           --jh-tab-group-list-color-border,
           var(--jh-border-decorative-color)
         );
         border-bottom-style: var(--jh-border-decorative-style);
         border-bottom-width: var(--jh-border-decorative-width);
+        gap: var(--jh-dimension-200);
+        display: flex;
+        align-items: center;
       }
       .tab-list-wrapper {
         box-sizing: border-box;

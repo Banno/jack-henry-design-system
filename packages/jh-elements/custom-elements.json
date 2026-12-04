@@ -18387,7 +18387,7 @@
               "type": {
                 "text": "'small' | 'medium'"
               },
-              "description": "Sets the size of the overflow controls.",
+              "description": "Sets the size of the tabs and overflow controls.",
               "default": "'medium'",
               "attribute": "size",
               "reflects": true
@@ -18455,7 +18455,7 @@
               "type": {
                 "text": "'small' | 'medium'"
               },
-              "description": "Sets the size of the overflow controls.",
+              "description": "Sets the size of the tabs and overflow controls.",
               "default": "'medium'",
               "fieldName": "size"
             }

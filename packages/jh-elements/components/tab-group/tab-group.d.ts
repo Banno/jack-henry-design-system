@@ -62,7 +62,7 @@ export class JhTabGroup extends JhElement {
     /** @protected */
     protected firstUpdated(): void;
     /** @protected */
-    protected updated(changedProperties: import("lit").PropertyValues): void;
+    protected updated(changedProperties: any): void;
     /** @protected */
     protected render(): import("lit").TemplateResult<1>;
     #private;

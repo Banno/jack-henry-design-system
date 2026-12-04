@@ -12,6 +12,7 @@ import "@jack-henry/jh-icons/icons-wc/icon-piggy-bank.js";
 import "@jack-henry/jh-icons/icons-wc/icon-arrow-up-small.js";
 import "@jack-henry/jh-icons/icons-wc/icon-arrow-down-small.js";
 import "../button/button.js";
+import "../dialog/dialog.js";
 import { US_STATES_FLAT } from '@jack-henry/jh-datasets/datasets/us-states-flat.js';
 import { US_STATES_GROUPED } from '@jack-henry/jh-datasets/datasets/us-states-grouped.js';
 import { manageSelectDataset } from '@jack-henry/jh-datasets/utils/manageDataset.js';
@@ -48,6 +49,14 @@ const storyStyles = css`
   height: 100vh;
   padding: 16px;
   width: 300px;
+  box-sizing: border-box;
+}
+.clipped-container {
+  width: 300px;
+  height: 160px;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px dashed var(--jh-border-control-color);
   box-sizing: border-box;
 }
 `;
@@ -459,6 +468,38 @@ FormAssociated.argTypes = {
 };
 
 FormAssociated.parameters = {
+  styles: storyStyles,
+};
+
+export const InOverflowHiddenContainer = { render: () => html`
+  <div class="clipped-container">
+    <jh-select label="Select an account" helper-text="Menu should not be clipped" .options=${testOptions}></jh-select>
+  </div>
+`};
+
+InOverflowHiddenContainer.argTypes = {
+  ...disableControls,
+};
+InOverflowHiddenContainer.parameters = {
+  styles: storyStyles,
+};
+
+export const InDialog = { render: () => {
+  const openDialog = (e) => e.currentTarget.nextElementSibling.show();
+  return html`
+    <jh-button label="Open dialog" @click=${openDialog}></jh-button>
+    <jh-dialog remove-on-dismiss>
+      <h2 slot="jh-dialog-header">Select in a dialog</h2>
+      <jh-select label="Select an account" helper-text="Escape closes the menu before the dialog" .options=${testOptions} style="margin-bottom: 10px;" ></jh-select>
+    <jh-button label="Save" slot="jh-dialog-footer"></jh-button>
+    </jh-dialog>
+  `;
+}};
+
+InDialog.argTypes = {
+  ...disableControls,
+};
+InDialog.parameters = {
   styles: storyStyles,
 };
 

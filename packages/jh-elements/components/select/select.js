@@ -167,7 +167,8 @@ export class JhSelect extends JhInput {
           overflow: visible;
           position-anchor: --jh-select-anchor;
           position-try-fallbacks: flip-block;
-          position-visibility: anchor-visible;
+          /* the plural form is deprecated, but the singular is not working in Firefox yet */
+          position-visibility: anchors-visible;
           box-sizing: border-box;
           width: anchor-size(width);
           left: anchor(left);

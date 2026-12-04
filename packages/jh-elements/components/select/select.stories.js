@@ -396,37 +396,6 @@ MenuFlip.parameters = {
   styles: storyStyles,
 };
 
-export const InOverflowHiddenContainer = { render: () => html`
-  <div class="clipped-container">
-    <jh-select label="Select an account" helper-text="Menu should not be clipped" .options=${testOptions}></jh-select>
-  </div>
-`};
-
-InOverflowHiddenContainer.argTypes = {
-  ...disableControls,
-};
-InOverflowHiddenContainer.parameters = {
-  styles: storyStyles,
-};
-
-export const InDialog = { render: () => {
-  const openDialog = (e) => e.currentTarget.nextElementSibling.show();
-  return html`
-    <jh-button label="Open dialog" @click=${openDialog}></jh-button>
-    <jh-dialog remove-on-dismiss>
-      <h2 slot="jh-dialog-header">Select in a dialog</h2>
-      <jh-select label="Select an account" helper-text="Escape closes the menu before the dialog" .options=${testOptions}></jh-select>
-    </jh-dialog>
-  `;
-}};
-
-InDialog.argTypes = {
-  ...disableControls,
-};
-InDialog.parameters = {
-  styles: storyStyles,
-};
-
 export const Slots = {
   args: {
     label: 'Select with all the Slots',
@@ -498,6 +467,38 @@ FormAssociated.argTypes = {
 };
 
 FormAssociated.parameters = {
+  styles: storyStyles,
+};
+
+export const InOverflowHiddenContainer = { render: () => html`
+  <div class="clipped-container">
+    <jh-select label="Select an account" helper-text="Menu should not be clipped" .options=${testOptions}></jh-select>
+  </div>
+`};
+
+InOverflowHiddenContainer.argTypes = {
+  ...disableControls,
+};
+InOverflowHiddenContainer.parameters = {
+  styles: storyStyles,
+};
+
+export const InDialog = { render: () => {
+  const openDialog = (e) => e.currentTarget.nextElementSibling.show();
+  return html`
+    <jh-button label="Open dialog" @click=${openDialog}></jh-button>
+    <jh-dialog remove-on-dismiss>
+      <h2 slot="jh-dialog-header">Select in a dialog</h2>
+      <jh-select label="Select an account" helper-text="Escape closes the menu before the dialog" .options=${testOptions} style="margin-bottom: 10px;" ></jh-select>
+    <jh-button label="Save" slot="jh-dialog-footer"></jh-button>
+    </jh-dialog>
+  `;
+}};
+
+InDialog.argTypes = {
+  ...disableControls,
+};
+InDialog.parameters = {
   styles: storyStyles,
 };
 

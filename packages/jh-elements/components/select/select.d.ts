@@ -74,6 +74,7 @@ export class JhSelect extends JhInput {
         };
         flipDisabled: {
             type: BooleanConstructor;
+            reflect: boolean;
             attribute: string;
         };
         searchable: {

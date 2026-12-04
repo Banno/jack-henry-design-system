@@ -98,14 +98,8 @@ export class JhSelect extends JhInput {
   #announceTimer = null;
   /** @type {(e: Event) => void} */
   #boundDocumentClick;
-  /** @type {(e: Event) => void} */
-  #boundDocumentScroll;
   /** @type {() => void} */
   #boundWindowBlur;
-
-  get #inputWrapper() {
-    return this.renderRoot?.querySelector('.input-wrapper');
-  }
 
   get #menuContainer() {
     return this.renderRoot?.querySelector('.menu-container');
@@ -157,18 +151,38 @@ export class JhSelect extends JhInput {
           position: relative;
           width: 100%;
         }
+        .input-wrapper {
+          anchor-name: --jh-select-anchor;
+        }
         .menu-container {
-          max-width: var(--jh-select-menu-size-max-width, none);
           min-width: var(--jh-select-menu-size-min-width, none);
-          box-sizing: border-box;
+          max-width: var(--jh-select-menu-size-max-width, none);
+          /* reset default popover styles */
+          inset: auto;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          color: inherit;
           overflow: visible;
-          position: absolute;
-          display: none;
-          width: 100%;
+          position-anchor: --jh-select-anchor;
+          position-try-fallbacks: flip-block;
+          position-visibility: anchor-visible;
+          box-sizing: border-box;
+          width: anchor-size(width);
+          left: anchor(left);
+          top: anchor(bottom);
+          margin-top: var(--jh-dimension-100);
         }
-        .menu-container.show {
-          display: block;
+        :host([menu-position="top"]) .menu-container {
+          top: auto;
+          bottom: anchor(top);
+          margin-top: 0;
+          margin-bottom: var(--jh-dimension-100);
         }
+        :host([flip-disabled]) .menu-container {
+          position-try-fallbacks: none;
+        } 
         :host(:not([searchable])) input::selection {
           background-color: transparent;
         }
@@ -236,7 +250,7 @@ export class JhSelect extends JhInput {
       allowCustom: { type: Boolean, attribute: 'allow-custom' },
       menuPosition: { type: String, reflect: true, attribute: 'menu-position' },
       options: { type: Array, attribute: false },
-      flipDisabled: { type: Boolean, attribute: 'flip-disabled' },
+      flipDisabled: { type: Boolean, reflect: true, attribute: 'flip-disabled' },
       searchable: { type: Boolean, reflect: true },
       noResultsText: { type: String, attribute: 'no-results-text' }
     };
@@ -276,20 +290,23 @@ export class JhSelect extends JhInput {
      * @attr no-results-text
      */
     this.noResultsText = 'No results found.';
-    this.addEventListener('keydown', this.#handleKeydown);
     this.#boundDocumentClick = this.#handleDocumentClick.bind(this);
-    this.#boundDocumentScroll = this.#handleDocumentScroll.bind(this);
     this.#boundWindowBlur = this.#handleCloseSelect.bind(this);
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.addEventListener('keydown', this.#handleKeydown);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('keydown', this.#handleKeydown);
     document.removeEventListener('click', this.#boundDocumentClick, true);
-    document.removeEventListener('scroll', this.#boundDocumentScroll, true);
     window.removeEventListener('blur', this.#boundWindowBlur);
     clearTimeout(this.#timer);
     clearTimeout(this.#announceTimer);
+    if (this.#open) { this.#handleCloseSelect(); };
   }
 
   /**
@@ -298,6 +315,9 @@ export class JhSelect extends JhInput {
    */
   willUpdate(changedProperties) {
     if (changedProperties.has('options')) {
+      if (this.#open && !this.options?.length) {
+         this.#handleCloseSelect();
+      }
       if (!this.options) {
         this.#allOptions = [];
         this.#flatOptions = [];
@@ -411,33 +431,21 @@ export class JhSelect extends JhInput {
       this.#handleCloseSelect();
     }
   }
-  #handleDocumentScroll(e) {
-    if (!e.composedPath().includes(this)) {
-      this.#handleCloseSelect();
-    }
-  }
 
   async #handleOpenSelect({ keyboard = false } = {}) {
     const hasOptions = this.searchable ? this.#allOptions.length : this.#flatOptions.length;
     if (this.disabled || this.readonly || !hasOptions) return;
-    if (!this.#inputWrapper || !this.#menuContainer) return;
-
-    // Render the menu first so it's laid out (display: none can't be measured),
-    // then measure/position it before the browser paints to avoid a flash.
+    if (!this.#menuContainer) return;
     this.#open = true;
     this.requestUpdate();
     await this.updateComplete;
     // Return if a user triggers a "close" while awaiting the render.
     if (!this.#open) return;
-    this.#flipMenu();
+    this.#menuContainer.togglePopover(true);
 
     document.addEventListener('click', this.#boundDocumentClick, true);
     // document click can't see clicks outside the window (e.g. parent page of an iframe)
     window.addEventListener('blur', this.#boundWindowBlur);
-    // Delay adding scroll listener so the menu's own layout change doesn't trigger it
-    requestAnimationFrame(() => {
-      document.addEventListener('scroll', this.#boundDocumentScroll, true);
-    });
     // Only set active item on keyboard open to avoid showing focus ring on mouse open
     if (keyboard && this.#activeIndex === null) {
       this.#keyboardNav = true;
@@ -455,11 +463,9 @@ export class JhSelect extends JhInput {
     this.#applyFilter('');
     clearTimeout(this.#timer);
     if (this.#menuContainer) {
-      this.#menuContainer.style.top = '';
-      this.#menuContainer.style.bottom = '';
+      this.#menuContainer.togglePopover(false);
     }
     document.removeEventListener('click', this.#boundDocumentClick, true);
-    document.removeEventListener('scroll', this.#boundDocumentScroll, true);
     window.removeEventListener('blur', this.#boundWindowBlur);
     this.#activeIndex = null;
     clearTimeout(this.#announceTimer);
@@ -559,7 +565,12 @@ export class JhSelect extends JhInput {
         return;
 
       case 'Escape':
-        this.#handleCloseSelect();
+        if(this.#open) {
+          // avoid conflicts with other Escape key handlers.
+          e.preventDefault();
+          e.stopPropagation();
+          this.#handleCloseSelect();
+        }
         return;
 
       case 'Tab':
@@ -695,97 +706,6 @@ export class JhSelect extends JhInput {
     this.#allOptions = [...this.#allOptions, entry];
   }
 
-  //method to flip the menu if it is not fully visible on the viewport.
-  //the menu will only flip if it is fully visible in the opposite direction.
-  //if there is not enough space in either direction, the menu will stay in the original position.
-  #flipMenu() {
-    const currentPosition = this.menuPosition;
-
-    //check if current position is a valid position otherwise make it fail.
-    if (!['top', 'bottom'].includes(currentPosition)) return;
-
-    const offset = 4;
-
-    if (this.flipDisabled) {
-      this.#setMenuAnchor(currentPosition, offset);
-      return;
-    }
-
-    //get an array of the available positions
-    const availablePositions = this.#getValidPositions(offset);
-
-    //if only 1 position is available, set the menu anchor to that position, otherwise keep the current position.
-    const newPosition = availablePositions.length === 1 ? availablePositions[0] : currentPosition;
-    this.#setMenuAnchor(newPosition, offset);
-  }
-
-  #setMenuAnchor(position, offset) {
-    const hostRect = this.getBoundingClientRect();
-    const inputRect = this.#inputWrapper.getBoundingClientRect();
-
-    // Convert viewport coordinates to host-relative coordinates
-    const inputTopRelative = inputRect.top - hostRect.top;
-    const inputBottomRelative = inputRect.bottom - hostRect.top;
-
-    this.#menuContainer.style.top = '';
-    this.#menuContainer.style.bottom = '';
-
-    if (position === 'bottom') {
-      // Menu opens below the input, leaving the offset so it clears the focus ring
-      this.#menuContainer.style.top = `${inputBottomRelative + offset}px`;
-    } else if (position === 'top') {
-      // Menu opens above the input, leaving the same offset
-      // bottom is relative to the bottom of :host
-      const inputTopFromHostBottom = hostRect.height - inputTopRelative;
-      this.#menuContainer.style.bottom = `${inputTopFromHostBottom + offset}px`;
-    }
-  }
-
-  //method to check if the menu is fully visible on the screen
-  #getValidPositions(offset) {
-    const { menuHeight } = this.#getDimensions();
-
-    const { elemTop, elemBottom } = this.#getCoordinates();
-
-    const elemFromBottom = window.innerHeight - elemBottom;
-
-    // Include the gap so a menu that still fits with the offset does not flip.
-    // Returns false if menu with position top is out of the screen on the top
-    const topOutTop = elemTop - menuHeight - offset > 0;
-
-    // Returns false if menu with position bottom is out of the screen on the bottom
-    const bottomOutBottom = elemFromBottom - menuHeight - offset > 0;
-
-    //returns true if the condition is met.
-    const allPositions = {
-      top: topOutTop,
-      bottom: bottomOutBottom,
-    };
-
-    //add valid positions to an array and return it.
-    const validPositions = Object.entries(allPositions).reduce(
-      (positions, [key, value]) => (value ? [...positions, key] : positions),
-      [],
-    );
-    return validPositions;
-  }
-
-  //get the height of the menu
-  #getDimensions() {
-    return {
-      menuHeight: this.shadowRoot.querySelector('jh-menu').getBoundingClientRect().height
-    };
-  }
-
-  //get the coordinates of the top and bottom edge of the input without label/error text.
-  #getCoordinates() {
-    const inputRect = this.#inputWrapper.getBoundingClientRect();
-    return {
-      elemTop: inputRect.top,
-      elemBottom: inputRect.bottom,
-    };
-  }
-
   /** @protected */
   renderLeftSlot() {
     return html` <slot name="jh-input-left" @slotchange=${this._handleSlotChange}>
@@ -908,16 +828,14 @@ export class JhSelect extends JhInput {
     return html`
       ${label} ${input} ${footer}
       <div class="sr-only" role="status" aria-live="polite">${this.#liveMessage}</div>
-      ${this.options && this.options.length
-        ? html` <div class="menu-container ${this.#open ? 'show' : ''}">
-            <jh-menu
-              role="listbox"
-              id="jh-select-listbox-${this.uniqueId}"
-              @click=${this.#handleMenuClick}>
-              ${this.renderData(this.#flatOptions)}
-            </jh-menu>
-          </div>`
-        : null}
+      <div popover="manual" class="menu-container">
+        <jh-menu
+          role="listbox"
+          id="jh-select-listbox-${this.uniqueId}"
+          @click=${this.#handleMenuClick}>
+          ${this.renderData(this.#flatOptions)}
+        </jh-menu>
+      </div>
     `;
   }
 }

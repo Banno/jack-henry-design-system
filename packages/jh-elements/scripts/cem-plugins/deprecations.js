@@ -21,6 +21,10 @@ export const deprecations = {
     //     events: {'jh-dismiss': { prependToDescription: 'The `jh-dismiss` event is deprecated.' }}
     // }
     JhSelect: {
-        cssProperties: {'--jh-select-item-color-background': 'Use `--jh-select-item-color-background-enabled` instead.'}
+        cssProperties: {
+            '--jh-select-item-color-background': 'Use `--jh-select-item-color-background-enabled` instead.',
+            '--jh-select-menu-z-index': 'The Popover API handles z-index automatically.'
+
+        }
     }
 };

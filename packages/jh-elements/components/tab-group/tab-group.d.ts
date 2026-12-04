@@ -53,7 +53,7 @@ export class JhTabGroup extends JhElement {
      */
     accessibleLabel: string | null;
     /**
-     * Sets the size of the overflow controls.
+     * Sets the size of the tabs and overflow controls.
      * @type {'small' | 'medium'}
      */
     size: "small" | "medium";
@@ -61,6 +61,8 @@ export class JhTabGroup extends JhElement {
     _overflowing: boolean;
     /** @protected */
     protected firstUpdated(): void;
+    /** @protected */
+    protected updated(changedProperties: import("lit").PropertyValues): void;
     /** @protected */
     protected render(): import("lit").TemplateResult<1>;
     #private;

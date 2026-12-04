@@ -28,6 +28,7 @@ const disableControls = {
   maxlength: { control: { disable: true } },
   minlength: { control: { disable: true } },
   name: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   'no-resize': { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },

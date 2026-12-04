@@ -16,11 +16,11 @@
               "name": "--jh-badge-border-radius"
             },
             {
-              "description": "The badge background color. Defaults to `--jh-color-content-negative-enabled`.",
+              "description": "The badge background color for the `negative` (default) appearance only. Defaults to `--jh-color-content-negative-enabled`.",
               "name": "--jh-badge-color-background-enabled"
             },
             {
-              "description": "The badge text color. Defaults to `--jh-color-content-on-negative-enabled`.",
+              "description": "The badge text color for the `negative` (default) appearance only. Defaults to `--jh-color-content-on-negative-enabled`.",
               "name": "--jh-badge-color-text-enabled"
             }
           ],
@@ -46,6 +46,18 @@
               "description": "Sets the max count to show. Appends `+` to the `max-count` when value is exceeded.",
               "default": "99",
               "attribute": "max-count"
+            },
+            {
+              "kind": "field",
+              "name": "appearance",
+              "privacy": "public",
+              "type": {
+                "text": "'negative' | 'neutral'"
+              },
+              "description": "`negative` (default) means act — unread, overdue, failed. `neutral` means count — items, selected. `neutral` is not customizable.",
+              "default": "'negative'",
+              "attribute": "appearance",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -107,6 +119,15 @@
               "description": "Number to show within the badge. If no `count` is supplied, Badge will render as a dot.",
               "default": "null",
               "fieldName": "count"
+            },
+            {
+              "name": "appearance",
+              "type": {
+                "text": "'negative' | 'neutral'"
+              },
+              "description": "`negative` (default) means act — unread, overdue, failed. `neutral` means count — items, selected. `neutral` is not customizable.",
+              "default": "'negative'",
+              "fieldName": "appearance"
             }
           ],
           "superclass": {
@@ -1476,6 +1497,18 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "orientation",
               "privacy": "public",
               "type": {
@@ -1595,6 +1628,16 @@
               "default": "null",
               "fieldName": "maxRequired",
               "attribute": "max-required"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-indicator",
@@ -2015,6 +2058,18 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "required",
               "privacy": "public",
               "type": {
@@ -2115,6 +2170,16 @@
               "default": "null",
               "fieldName": "errorText",
               "attribute": "error-text"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-indicator",
@@ -3348,6 +3413,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -3707,6 +3788,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -4599,6 +4694,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -5165,6 +5276,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -6216,6 +6341,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -6511,6 +6652,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -7268,6 +7423,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -7580,6 +7751,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -8472,6 +8657,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -9038,6 +9239,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -9700,6 +9915,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -10266,6 +10497,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -11284,6 +11529,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -11624,6 +11885,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -12264,6 +12539,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -12830,6 +13121,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -13556,6 +13861,18 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -13786,6 +14103,16 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-char-count",
@@ -15594,6 +15921,18 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "orientation",
               "privacy": "public",
               "type": {
@@ -15693,6 +16032,16 @@
               "default": "null",
               "fieldName": "helperText",
               "attribute": "helper-text"
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate"
             },
             {
               "name": "show-indicator",
@@ -16241,7 +16590,12 @@
             },
             {
               "description": "The list item background color. Defaults to `transparent`.",
-              "name": "--jh-select-item-color-background"
+              "name": "--jh-select-item-color-background-enabled"
+            },
+            {
+              "description": "The list item background color. Defaults to `transparent`.",
+              "name": "--jh-select-item-color-background",
+              "deprecatedMessage": "Use `--jh-select-item-color-background-enabled` instead."
             },
             {
               "description": "The list item background color when focused. Defaults to `--jh-color-container-primary-hover`.",
@@ -16981,6 +17335,22 @@
             },
             {
               "kind": "field",
+              "name": "novalidate",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "attribute": "novalidate",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "kind": "field",
               "name": "pattern",
               "privacy": "public",
               "type": {
@@ -17344,6 +17714,20 @@
               "default": "null",
               "fieldName": "inputMask",
               "attribute": "input-mask",
+              "inheritedFrom": {
+                "name": "JhInput",
+                "module": "components/input/input.js"
+              }
+            },
+            {
+              "name": "novalidate",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.",
+              "default": "false",
+              "fieldName": "novalidate",
+              "attribute": "novalidate",
               "inheritedFrom": {
                 "name": "JhInput",
                 "module": "components/input/input.js"
@@ -17900,6 +18284,398 @@
           "declaration": {
             "name": "JhSwitch",
             "module": "components/switch/switch.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/tab-panel/tab-panel.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Tab panels hold the content for their respective tab. Place them in the default slot of `jh-tab-group`.\n\n[Tab Panel Storybook Documentation](https://main--68f8e6a25b256d0ef89b13e6.chromatic.com/?path=/docs/components-tab-tab-panel--docs)",
+          "name": "JhTabPanel",
+          "cssProperties": [
+            {
+              "description": "The top padding of the tab panel. Defaults to `--jh-dimension-400`.",
+              "name": "--jh-tab-panel-space-padding-top"
+            },
+            {
+              "description": "The right padding of the tab panel. Defaults to `--jh-dimension-400`.",
+              "name": "--jh-tab-panel-space-padding-right"
+            },
+            {
+              "description": "The bottom padding of the tab panel. Defaults to `--jh-dimension-400`.",
+              "name": "--jh-tab-panel-space-padding-bottom"
+            },
+            {
+              "description": "The left padding of the tab panel. Defaults to `--jh-dimension-400`.",
+              "name": "--jh-tab-panel-space-padding-left"
+            },
+            {
+              "description": "The default text color of the tab panel content. Defaults to `--jh-color-content-primary-enabled`.",
+              "name": "--jh-tab-panel-color-text"
+            },
+            {
+              "description": "The tab panel background-color. Defaults to `transparent`.",
+              "name": "--jh-tab-panel-color-background-enabled"
+            },
+            {
+              "description": "The tab panel outline color when it receives keyboard focus. Defaults to `--jh-border-focus-color`.",
+              "name": "--jh-tab-panel-color-focus"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Use to insert the tab panel content.",
+              "name": "default"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "uniqueId",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "JhElement",
+                "module": "components/element/element.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "dispatchCustomEvent",
+              "parameters": [
+                {
+                  "name": "eventName",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "detail",
+                  "default": "{}",
+                  "optional": true,
+                  "type": {
+                    "text": "Object"
+                  }
+                },
+                {
+                  "name": "options",
+                  "default": "{}"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "JhElement",
+                "module": "components/element/element.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "JhElement",
+            "module": "/components/element/element.js"
+          },
+          "tagName": "jh-tab-panel",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "JhTabPanel",
+          "declaration": {
+            "name": "JhTabPanel",
+            "module": "components/tab-panel/tab-panel.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "components/tab/tab.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Tabs provide a way to navigate between multiple groups of related content within the same context.\n\n[Tab Storybook Documentation](https://main--68f8e6a25b256d0ef89b13e6.chromatic.com/?path=/docs/components-tab-tab--docs)",
+          "name": "JhTab",
+          "cssProperties": [
+            {
+              "description": "The tab height. Defaults to `--jh-dimension-800` when `size=\"small\"` and `--jh-dimension-1000` when `size=\"medium\"`.",
+              "name": "--jh-tab-size"
+            },
+            {
+              "description": "The tab border-radius. Defaults to `0`.",
+              "name": "--jh-tab-border-radius"
+            },
+            {
+              "description": "The tab background-color when enabled. Defaults to `transparent`.",
+              "name": "--jh-tab-color-background-enabled"
+            },
+            {
+              "description": "The tab border-color when enabled. Defaults to `transparent`.",
+              "name": "--jh-tab-color-border-enabled"
+            },
+            {
+              "description": "The label text color when enabled. Defaults to `--jh-color-content-primary-enabled`.",
+              "name": "--jh-tab-label-color-text-enabled"
+            },
+            {
+              "description": "The icon color when enabled. Defaults to `--jh-color-content-primary-enabled`.",
+              "name": "--jh-tab-icon-color-fill-enabled"
+            },
+            {
+              "description": "The focus outline color. Defaults to `--jh-border-focus-color`.",
+              "name": "--jh-tab-color-focus"
+            },
+            {
+              "description": "The tab background-color when in focus. Defaults to `--jh-color-container-neutral-hover`.",
+              "name": "--jh-tab-color-background-focus"
+            },
+            {
+              "description": "The tab border-color when in focus. Defaults to `transparent`.",
+              "name": "--jh-tab-color-border-focus"
+            },
+            {
+              "description": "The label text color when in focus. Defaults to `--jh-color-content-primary-hover`.",
+              "name": "--jh-tab-label-color-text-focus"
+            },
+            {
+              "description": "The icon color when in focus. Defaults to `--jh-color-content-primary-hover`.",
+              "name": "--jh-tab-icon-color-fill-focus"
+            },
+            {
+              "description": "The tab background-color when hovered. Defaults to `--jh-color-container-neutral-hover`.",
+              "name": "--jh-tab-color-background-hover"
+            },
+            {
+              "description": "The tab border-color when hovered. Defaults to `transparent`.",
+              "name": "--jh-tab-color-border-hover"
+            },
+            {
+              "description": "The label text color when hovered. Defaults to `--jh-color-content-primary-hover`.",
+              "name": "--jh-tab-label-color-text-hover"
+            },
+            {
+              "description": "The icon color when hovered. Defaults to `--jh-color-content-primary-hover`.",
+              "name": "--jh-tab-icon-color-fill-hover"
+            },
+            {
+              "description": "The tab background-color when active. Defaults to `--jh-color-container-neutral-active`.",
+              "name": "--jh-tab-color-background-active"
+            },
+            {
+              "description": "The tab border-color when active. Defaults to `transparent`.",
+              "name": "--jh-tab-color-border-active"
+            },
+            {
+              "description": "The label text color when active. Defaults to `--jh-color-content-primary-active`.",
+              "name": "--jh-tab-label-color-text-active"
+            },
+            {
+              "description": "The icon color when active. Defaults to `--jh-color-content-primary-active`.",
+              "name": "--jh-tab-icon-color-fill-active"
+            },
+            {
+              "description": "The tab opacity when disabled. Defaults to `--jh-opacity-disabled`.",
+              "name": "--jh-tab-opacity-disabled"
+            },
+            {
+              "description": "The tab background-color when disabled. Defaults to `transparent`.",
+              "name": "--jh-tab-color-background-disabled"
+            },
+            {
+              "description": "The tab border-color when disabled. Defaults to `transparent`.",
+              "name": "--jh-tab-color-border-disabled"
+            },
+            {
+              "description": "The label text color when disabled. Defaults to `--jh-color-content-primary-enabled`.",
+              "name": "--jh-tab-label-color-text-disabled"
+            },
+            {
+              "description": "The icon color when disabled. Defaults to `--jh-color-content-primary-enabled`.",
+              "name": "--jh-tab-icon-color-fill-disabled"
+            },
+            {
+              "description": "The selected indicator color. Defaults to `--jh-border-selected-color`.",
+              "name": "--jh-tab-color-border-selected"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Use to insert an icon on the left side of the tab.",
+              "name": "jh-tab-left"
+            },
+            {
+              "description": "Use to insert an icon on the right side of the tab.",
+              "name": "jh-tab-right"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Sets an `aria-label` on the tab. Required for icon-only tabs.",
+              "default": "null",
+              "attribute": "accessible-label"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tab and prevents all user interactions.",
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The tab text. When omitted, an icon-only tab is displayed.",
+              "default": "null",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected. A disabled tab is not displayed or announced as selected.",
+              "default": "false",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "description": "Sets the size of the tab.",
+              "default": "'medium'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "uniqueId",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "JhElement",
+                "module": "components/element/element.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "dispatchCustomEvent",
+              "parameters": [
+                {
+                  "name": "eventName",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "detail",
+                  "default": "{}",
+                  "optional": true,
+                  "type": {
+                    "text": "Object"
+                  }
+                },
+                {
+                  "name": "options",
+                  "default": "{}"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "JhElement",
+                "module": "components/element/element.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "accessible-label",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "Sets an `aria-label` on the tab. Required for icon-only tabs.",
+              "default": "null",
+              "fieldName": "accessibleLabel",
+              "attribute": "accessible-label"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Disables the tab and prevents all user interactions.",
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The tab text. When omitted, an icon-only tab is displayed.",
+              "default": "null",
+              "fieldName": "label"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the tab is selected. A disabled tab is not displayed or announced as selected.",
+              "default": "false",
+              "fieldName": "selected"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'small' | 'medium'"
+              },
+              "description": "Sets the size of the tab.",
+              "default": "'medium'",
+              "fieldName": "size"
+            }
+          ],
+          "superclass": {
+            "name": "JhElement",
+            "module": "/components/element/element.js"
+          },
+          "tagName": "jh-tab",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "JhTab",
+          "declaration": {
+            "name": "JhTab",
+            "module": "components/tab/tab.js"
           }
         }
       ]

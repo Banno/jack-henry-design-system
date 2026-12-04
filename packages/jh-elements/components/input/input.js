@@ -415,6 +415,7 @@ export class JhInput extends JhElement {
       maxlength: { type: Number },
       minlength: { type: Number },
       name: { type: String },
+      novalidate: { type: Boolean, reflect: true },
       pattern: { type: String },
       prefix: { type: String },
       readonly: { type: Boolean },
@@ -529,6 +530,12 @@ export class JhInput extends JhElement {
      * @type {string | null}
      */
     this.name = null;
+    /**
+     * Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    this.novalidate = false;
     /**
      * Sets the pattern attribute on the input field.
      * @type {string | null}

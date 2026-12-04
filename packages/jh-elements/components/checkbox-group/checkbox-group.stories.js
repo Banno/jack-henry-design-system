@@ -26,6 +26,8 @@ const disableControls = {
   'helper-text': { control: { disable: true } },
   'error-text': { control: { disable: true } },
   'accessible-label': { control: { disable: true } },
+  'min-required': { control: { disable: true } },
+  'max-required': { control: { disable: true } },
   orientation: { control: { disable: true } },
   invalid: { control: { disable: true } },
   required: { control: { disable: true } },
@@ -76,6 +78,12 @@ export default {
     },
     label: {
       control: 'text',
+    },
+    'min-required': {
+      control: 'number',
+    },
+    'max-required': {
+      control: 'number',
     },
     'helper-text': {
       control: 'text',
@@ -166,6 +174,8 @@ export const Playground = {
       helper-text=${args['helper-text']}
       ?required=${args.required}
       ?show-indicator=${args['show-indicator']}
+      min-required=${args['min-required']}
+      max-required=${args['max-required']}
       orientation=${args.orientation}
       accessible-label=${args['accessible-label']}
       ?invalid=${args.invalid}
@@ -213,6 +223,8 @@ Playground.args = {
   'accessible-label': '',
   invalid: true,
   'error-text': 'Error',
+  'min-required': 2,
+  'max-required': 4,
 };
 
 Playground.parameters = {

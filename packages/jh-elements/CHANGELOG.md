@@ -1,5 +1,25 @@
 # @jack-henry/jh-elements
 
+## 2.7.0
+
+### Minor Changes
+
+- [#337](https://github.com/Banno/jack-henry-design-system/pull/337) [`b832eb3`](https://github.com/Banno/jack-henry-design-system/commit/b832eb340faa03eff9185d6547c20b1db7adb3ed) Thanks [@stephhubka](https://github.com/stephhubka)! - [badge] adds `appearance` (negative | neutral). Neutral is not customizable. The existing `--jh-badge-color-background-enabled` and `--jh-badge-color-text-enabled` hooks apply to the negative (default) appearance only. Docs clarify that `count="0"` renders "0".
+
+- [#417](https://github.com/Banno/jack-henry-design-system/pull/417) [`501b8ab`](https://github.com/Banno/jack-henry-design-system/commit/501b8ab7fea0c2fa0b91d462cc6cefbdc5606618) Thanks [@abissier](https://github.com/abissier)! - Reflects the input label.
+
+- [#424](https://github.com/Banno/jack-henry-design-system/pull/424) [`2b6e423`](https://github.com/Banno/jack-henry-design-system/commit/2b6e42381c555944e31d27f514716d788d00e4b6) Thanks [@abissier](https://github.com/abissier)! - Adds a `novalidate` attribute to the validation controller, `jh-input`, `jh-checkbox`, `jh-checkbox-group`, and `jh-radio-group` so consumers providing their own validation can opt out of the built-in `ValidationController`.
+
+- [#418](https://github.com/Banno/jack-henry-design-system/pull/418) [`28f0ad2`](https://github.com/Banno/jack-henry-design-system/commit/28f0ad275f4e4cf6bbc1d25e64e2ee211e82069f) Thanks [@mayabuserde](https://github.com/mayabuserde)! - Add tab component
+
+- [#419](https://github.com/Banno/jack-henry-design-system/pull/419) [`a8264de`](https://github.com/Banno/jack-henry-design-system/commit/a8264def8d4e74dc28b4ce94e0b37737b88cca45) Thanks [@mayabuserde](https://github.com/mayabuserde)! - Add tab panel component
+
+### Patch Changes
+
+- [#423](https://github.com/Banno/jack-henry-design-system/pull/423) [`d0ff529`](https://github.com/Banno/jack-henry-design-system/commit/d0ff52933fc9185f6774ccabbe576a1160eaa47a) Thanks [@mayabuserde](https://github.com/mayabuserde)! - [Select] Correct styling hooks that were not working.
+
+- [#404](https://github.com/Banno/jack-henry-design-system/pull/404) [`6ebdb63`](https://github.com/Banno/jack-henry-design-system/commit/6ebdb6387ff44e7b67cfeb630feca50284e5dc4b) Thanks [@stephhubka](https://github.com/stephhubka)! - jh-select: 4px offset between input and menu (visual change)
+
 ## 2.6.0
 
 ### Minor Changes

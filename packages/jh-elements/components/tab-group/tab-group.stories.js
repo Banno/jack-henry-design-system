@@ -119,9 +119,9 @@ export const Overview = { render: (args) => html`
     <jh-tab-panel>Settings content</jh-tab-panel>
   </jh-tab-group>
   <jh-tab-group accessible-label="Small tabs" size="small">
-    <jh-tab slot="jh-tab-group-tabs" label="Overview" size="small"></jh-tab>
-    <jh-tab slot="jh-tab-group-tabs" label="Reports" size="small"></jh-tab>
-    <jh-tab slot="jh-tab-group-tabs" label="Settings" size="small"></jh-tab>
+    <jh-tab slot="jh-tab-group-tabs" label="Overview"></jh-tab>
+    <jh-tab slot="jh-tab-group-tabs" label="Reports"></jh-tab>
+    <jh-tab slot="jh-tab-group-tabs" label="Settings"></jh-tab>
     <jh-tab-panel>Overview content</jh-tab-panel>
     <jh-tab-panel>Reports content</jh-tab-panel>
     <jh-tab-panel>Settings content</jh-tab-panel>
@@ -137,19 +137,19 @@ export const Playground = { render: (args) => html`
     accessible-label=${ifDefined(args['accessible-label'] || null)}
     size=${args.size}
   >
-    <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Overview">
+    <jh-tab slot="jh-tab-group-tabs" label="Overview">
       <jh-icon-house slot="jh-tab-left"></jh-icon-house>
     </jh-tab>
-    <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Reports" selected>
+    <jh-tab slot="jh-tab-group-tabs" label="Reports" selected>
       <jh-icon-chart-pie slot="jh-tab-left"></jh-icon-chart-pie>
     </jh-tab>
-    <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Settings">
+    <jh-tab slot="jh-tab-group-tabs" label="Settings">
       <jh-icon-gear slot="jh-tab-left"></jh-icon-gear>
     </jh-tab>
-    <jh-tab slot="jh-tab-group-tabs" size=${args.size} accessible-label="Notifications" selected>
+    <jh-tab slot="jh-tab-group-tabs" accessible-label="Notifications" selected>
       <jh-icon-bell slot="jh-tab-left"></jh-icon-bell>
     </jh-tab>
-    <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Archived" disabled>
+    <jh-tab slot="jh-tab-group-tabs" label="Archived" disabled>
       <jh-icon-box-archive slot="jh-tab-left"></jh-icon-box-archive>
     </jh-tab>
     <jh-tab-panel>Overview content</jh-tab-panel>
@@ -172,14 +172,14 @@ Playground.parameters = {
 export const Overflow = { render: (args) => html`
   <div class="overflow-container">
     <jh-tab-group accessible-label="Accounts" size=${args.size}>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Checking"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Savings"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Money market"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Certificates"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Loans"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Credit cards"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Investments"></jh-tab>
-      <jh-tab slot="jh-tab-group-tabs" size=${args.size} label="Retirement"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Checking"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Savings"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Money market"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Certificates"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Loans"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Credit cards"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Investments"></jh-tab>
+      <jh-tab slot="jh-tab-group-tabs" label="Retirement"></jh-tab>
       <jh-tab-panel>Checking content</jh-tab-panel>
       <jh-tab-panel>Savings content</jh-tab-panel>
       <jh-tab-panel>Money market content</jh-tab-panel>

@@ -53,12 +53,12 @@ The tab group makes use of suggested content related dependencies.
 - By default the first tab is selected. To start with a different tab, set `selected` on it. Only one tab can be selected at a time and only the panel of the selected tab is displayed.
 - Tabs are activated manually. Moving focus between tabs does not change the selection. A tab is selected when it is clicked, or when it is focused and the `Enter` or `Space` key is pressed.
 - When there are more tabs than fit in the available space, the tab list can be scrolled. No scrollbar is displayed. Previous and next buttons appear on either side of the tab list to scroll it. 
-- Use the `size` attribute to set the size of the overflow controls. The options are `small` and `medium`, which is the default. The tab group does not set the `size` of its tabs. Set the same `size` on each `jh-tab` so the tabs and the overflow controls match.
+- Use the `size` attribute to set the size of the tabs and the overflow controls. The options are `small` and `medium`, which is the default. The tab group sets the `size` of each `jh-tab` it contains, so it does not need to be set on the tabs.
 
 ```html
 <jh-tab-group accessible-label="Account" size="small">
-  <jh-tab slot="jh-tab-group-tabs" label="Overview" size="small"></jh-tab>
-  <jh-tab slot="jh-tab-group-tabs" label="Reports" size="small"></jh-tab>
+  <jh-tab slot="jh-tab-group-tabs" label="Overview"></jh-tab>
+  <jh-tab slot="jh-tab-group-tabs" label="Reports"></jh-tab>
   <jh-tab-panel>Overview content</jh-tab-panel>
   <jh-tab-panel>Reports content</jh-tab-panel>
 </jh-tab-group>

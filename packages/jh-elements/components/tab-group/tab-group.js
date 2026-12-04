@@ -150,7 +150,7 @@ export class JhTabGroup extends JhElement {
      */
     this.accessibleLabel = null;
     /**
-     * Sets the size of the overflow controls.
+     * Sets the size of the tabs and overflow controls.
      * @type {'small' | 'medium'}
      */
     this.size = 'medium';
@@ -179,6 +179,13 @@ export class JhTabGroup extends JhElement {
   /** @protected */
   firstUpdated() {
     this.#observe();
+  }
+
+  /** @protected */
+  updated(changedProperties) {
+    if (changedProperties.has('size')) {
+      this.#syncTabSize();
+    }
   }
 
   get #tabList() {
@@ -221,8 +228,16 @@ export class JhTabGroup extends JhElement {
     });
   }
 
+  // the tabs always match the size of the group
+  #syncTabSize() {
+    this.#tabs.forEach((tab) => {
+      tab.size = this.size;
+    });
+  }
+
   #handleTabsSlotChange() {
     this.#observeTabs();
+    this.#syncTabSize();
     this.#linkTabsAndPanels();
     this.#initializeSelection();
 

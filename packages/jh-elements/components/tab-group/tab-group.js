@@ -335,7 +335,8 @@ export class JhTabGroup extends JhElement {
     if (!next || next === tab) return;
 
     this.#syncTabindex(next);
-    next.focus();
+    // the browser's focus scrolling can center the tab, so scroll only as far as needed to reveal it instead
+    next.focus({ preventScroll: true });
     this.#scrollTabIntoView(next);
   }
 

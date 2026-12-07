@@ -16489,11 +16489,6 @@
               "name": "--jh-select-icon-color-fill"
             },
             {
-              "description": "The menu z-index. Defaults to `--jh-z-index-positive-1000`.",
-              "name": "--jh-select-menu-z-index",
-              "deprecatedMessage": "The Popover API handles z-index automatically."
-            },
-            {
               "description": "The menu border-radius. Defaults to `--jh-border-radius-200`.",
               "name": "--jh-select-menu-border-radius"
             },

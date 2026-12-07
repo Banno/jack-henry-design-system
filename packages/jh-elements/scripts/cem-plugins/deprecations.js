@@ -23,7 +23,6 @@ export const deprecations = {
     JhSelect: {
         cssProperties: {
             '--jh-select-item-color-background': 'Use `--jh-select-item-color-background-enabled` instead.',
-            '--jh-select-menu-z-index': 'The Popover API handles z-index automatically.'
 
         }
     }

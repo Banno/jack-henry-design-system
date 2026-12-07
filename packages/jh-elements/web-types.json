@@ -10028,10 +10028,6 @@
           "description": "The select icons color. Defaults to `--jh-color-content-secondary-enabled`."
         },
         {
-          "name": "--jh-select-menu-z-index",
-          "description": "The menu z-index. Defaults to `--jh-z-index-positive-1000`."
-        },
-        {
           "name": "--jh-select-menu-border-radius",
           "description": "The menu border-radius. Defaults to `--jh-border-radius-200`."
         },

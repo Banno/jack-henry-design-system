@@ -22,6 +22,9 @@
  * @cssprop --jh-tab-group-nav-button-color-background-active - The overflow control background-color when active. Defaults to `--jh-color-container-brand-active`.
  * @cssprop --jh-tab-group-nav-button-color-border-active - The overflow control border-color when active. Defaults to `transparent`.
  * @cssprop --jh-tab-group-nav-button-icon-color-fill-active - The overflow control icon color when active. Defaults to `--jh-color-content-brand-active`.
+ * @cssprop --jh-tab-group-nav-button-color-background-disabled - The overflow control background-color when disabled. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-color-border-disabled - The overflow control border-color when disabled. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-icon-color-fill-disabled - The overflow control icon color when disabled. Defaults to `--jh-color-content-brand-enabled`.
  *
  * @slot default - Use to insert `jh-tab-panel` elements. Each panel is matched to the tab in the same position.
  * @slot jh-tab-group-tabs - Use to insert `jh-tab` elements.
@@ -45,6 +48,14 @@ export class JhTabGroup extends JhElement {
             type: BooleanConstructor;
             state: boolean;
         };
+        _atStart: {
+            type: BooleanConstructor;
+            state: boolean;
+        };
+        _atEnd: {
+            type: BooleanConstructor;
+            state: boolean;
+        };
     };
     /**
      * Sets an `aria-label` on the tab list to assist screen reader users.
@@ -59,6 +70,10 @@ export class JhTabGroup extends JhElement {
     size: "small" | "medium";
     /** @internal @type {boolean} */
     _overflowing: boolean;
+    /** @internal @type {boolean} */
+    _atStart: boolean;
+    /** @internal @type {boolean} */
+    _atEnd: boolean;
     /** @protected */
     protected firstUpdated(): void;
     /** @protected */

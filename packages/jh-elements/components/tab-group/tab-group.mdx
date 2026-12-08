@@ -52,7 +52,7 @@ The tab group makes use of suggested content related dependencies.
 - Each tab is matched to the tab panel in the same position, so the first tab displays the first panel. Provide the same number of tabs and panels.
 - By default the first tab is selected. To start with a different tab, set `selected` on it. Only one tab can be selected at a time and only the panel of the selected tab is displayed.
 - Tabs are activated manually. Moving focus between tabs does not change the selection. A tab is selected when it is clicked, or when it is focused and the `Enter` or `Space` key is pressed.
-- When there are more tabs than fit in the available space, the tab list can be scrolled. No scrollbar is displayed. Previous and next buttons appear on either side of the tab list to scroll it. 
+- When there are more tabs than fit in the available space, the tab list can be scrolled. No scrollbar is displayed. Previous and next buttons appear on either side of the tab list to scroll it. Each click reveals the next hidden tab in that direction, and a button is disabled once the tab list is scrolled to its end.
 - Use the `size` attribute to set the size of the tabs and the overflow controls. The options are `small` and `medium`, which is the default. The tab group sets the `size` of each `jh-tab` it contains, so it does not need to be set on the tabs.
 
 ```html

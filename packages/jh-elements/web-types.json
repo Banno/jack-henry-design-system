@@ -10487,6 +10487,18 @@
           "description": "The overflow control icon color when active. Defaults to `--jh-color-content-brand-active`."
         },
         {
+          "name": "--jh-tab-group-nav-button-color-background-disabled",
+          "description": "The overflow control background-color when disabled. Defaults to `transparent`."
+        },
+        {
+          "name": "--jh-tab-group-nav-button-color-border-disabled",
+          "description": "The overflow control border-color when disabled. Defaults to `transparent`."
+        },
+        {
+          "name": "--jh-tab-group-nav-button-icon-color-fill-disabled",
+          "description": "The overflow control icon color when disabled. Defaults to `--jh-color-content-brand-enabled`."
+        },
+        {
           "name": "--jh-tab-panel-space-padding-top",
           "description": "The top padding of the tab panel. Defaults to `--jh-dimension-400`."
         },

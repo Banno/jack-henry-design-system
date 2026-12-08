@@ -33,6 +33,9 @@ import { JhElement } from '../element/element.js';
  * @cssprop --jh-tab-group-nav-button-color-background-active - The overflow control background-color when active. Defaults to `--jh-color-container-brand-active`.
  * @cssprop --jh-tab-group-nav-button-color-border-active - The overflow control border-color when active. Defaults to `transparent`.
  * @cssprop --jh-tab-group-nav-button-icon-color-fill-active - The overflow control icon color when active. Defaults to `--jh-color-content-brand-active`.
+ * @cssprop --jh-tab-group-nav-button-color-background-disabled - The overflow control background-color when disabled. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-color-border-disabled - The overflow control border-color when disabled. Defaults to `transparent`.
+ * @cssprop --jh-tab-group-nav-button-icon-color-fill-disabled - The overflow control icon color when disabled. Defaults to `--jh-color-content-brand-enabled`.
  *
  * @slot default - Use to insert `jh-tab-panel` elements. Each panel is matched to the tab in the same position.
  * @slot jh-tab-group-tabs - Use to insert `jh-tab` elements.
@@ -118,6 +121,12 @@ export class JhTabGroup extends JhElement {
           --jh-tab-group-nav-button-color-border-active);
         --jh-button-icon-color-fill-tertiary-active: var(
           --jh-tab-group-nav-button-icon-color-fill-active);
+        --jh-button-color-background-tertiary-disabled: var(
+          --jh-tab-group-nav-button-color-background-disabled);
+        --jh-button-color-border-tertiary-disabled: var(
+          --jh-tab-group-nav-button-color-border-disabled);
+        --jh-button-icon-color-fill-tertiary-disabled: var(
+          --jh-tab-group-nav-button-icon-color-fill-disabled);
         --jh-button-color-focus: var(
           --jh-tab-group-nav-button-color-focus);
       }
@@ -135,6 +144,14 @@ export class JhTabGroup extends JhElement {
         reflect: true,
       },
       _overflowing: {
+        type: Boolean,
+        state: true,
+      },
+      _atStart: {
+        type: Boolean,
+        state: true,
+      },
+      _atEnd: {
         type: Boolean,
         state: true,
       },
@@ -156,6 +173,10 @@ export class JhTabGroup extends JhElement {
     this.size = 'medium';
     /** @internal @type {boolean} */
     this._overflowing = false;
+    /** @internal @type {boolean} */
+    this._atStart = true;
+    /** @internal @type {boolean} */
+    this._atEnd = false;
 
     // jh-activate does not bubble, so listen during the capture phase.
     this.addEventListener('jh-activate', this.#handleActivate, true);
@@ -367,6 +388,17 @@ export class JhTabGroup extends JhElement {
     if (!overflowing) {
       tabList.scrollLeft = 0;
     }
+    this.#updateScrollEdges();
+  }
+
+  // tracks whether the tab list is scrolled to either end, which disables the matching overflow control
+  #updateScrollEdges() {
+    const tabList = this.#tabList;
+    if (!tabList) return;
+
+    // 1px tolerance for subpixel scroll positions
+    this._atStart = tabList.scrollLeft <= 1;
+    this._atEnd = tabList.scrollLeft >= tabList.scrollWidth - tabList.clientWidth - 1;
   }
 
   #scrollTabIntoView(tab, behavior = 'smooth') {
@@ -391,7 +423,7 @@ export class JhTabGroup extends JhElement {
   }
 
   // like the arrow keys, scrolls only as far as needed to reveal one tab: the first hidden tab in the given
-  // direction (-1 or 1). At the end of the tab list, wraps around to the opposite end.
+  // direction (-1 or 1). Unlike the arrow keys, it does not wrap around at the end of the tab list.
   #scrollByTab(direction) {
     const tabList = this.#tabList;
     if (!tabList || this.#tabs.length === 0) return;
@@ -406,7 +438,8 @@ export class JhTabGroup extends JhElement {
         ? rect.right > tabListRect.right + tolerance
         : rect.left < tabListRect.left - tolerance;
     };
-    this.#scrollTabIntoView(ordered.find(isHidden) ?? ordered[0]);
+    const target = ordered.find(isHidden);
+    if (target) this.#scrollTabIntoView(target);
   }
 
   // the controls prevent the default mousedown action so that clicking one keeps focus where it is
@@ -420,6 +453,7 @@ export class JhTabGroup extends JhElement {
         aria-hidden="true"
         appearance="tertiary"
         size=${this.size}
+        ?disabled=${direction < 0 ? this._atStart : this._atEnd}
         @mousedown=${(e) => e.preventDefault()}
         @click=${() => this.#scrollByTab(direction)}
       >
@@ -440,6 +474,7 @@ export class JhTabGroup extends JhElement {
             class="tab-list"
             role="tablist"
             aria-label=${ifDefined(this.accessibleLabel || undefined)}
+            @scroll=${this.#updateScrollEdges}
           >
             <div class="tabs">
               <slot

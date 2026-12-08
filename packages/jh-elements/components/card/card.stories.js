@@ -229,7 +229,7 @@ Padding.parameters = {
 };
 
 export const HeaderDividerInsetZero = {
-  render: () => html`
+  render: (args) => html`
     <section class="padding-story" style="--jh-divider-space-inset: 24px">
       <jh-card show-header-divider header-title="Token only">
         <div>The divider follows the 24px token.</div>
@@ -254,7 +254,7 @@ HeaderDividerInsetZero.parameters = {
 };
 
 export const Tokens = {
-  render: () => html`
+  render: (args) => html`
     <section class="padding-story">
       <jh-card
         header-title="Card tokens"

@@ -214,6 +214,7 @@ export const Playground = { render: (args) => html`
     maxlength=${ifDefined(args.maxlength ? args.maxlength :  null)}
     minlength=${ifDefined(args.minlength ? args.minlength : null)}
     name=${ifDefined(args.name || args.name === '' ? null : args.name)}
+    ?novalidate=${args.novalidate}
     prefix=${ifDefined(args.prefix === '' ? null : args.prefix)}
     ?readonly=${args.readonly}
     ?required=${args.required}
@@ -238,6 +239,7 @@ export const Playground = { render: (args) => html`
     'show-char-count': false,
     required: false,
     label: 'Telephone number',
+    novalidate: false,
     enterkeyhint: null,
     'error-text': 'Error text',
     'helper-text': 'Include area code',

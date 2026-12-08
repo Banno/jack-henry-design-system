@@ -395,7 +395,7 @@ export const CharacterCount = {
       helper-text=${args['helper-text']} 
       error-text=${args['error-text']} 
       ?show-char-count=${args['show-char-count']} 
-      maxlength=${args.maxlength}
+      maxlength=${ifDefined(args.maxlength ? args.maxlength :  null)}
     ></jh-input>
   `
 };
@@ -422,7 +422,7 @@ export const InputMask = { render: (args) => html`
     label='Phone Number' 
     helper-text='10 digit, (999) 999-9999'
     input-mask=${args['input-mask']} 
-    maxlength=${args.maxlength}
+    maxlength=${ifDefined(args.maxlength ? args.maxlength :  null)}
     ?show-char-count=${args['show-char-count']}></jh-input>
 `};
 

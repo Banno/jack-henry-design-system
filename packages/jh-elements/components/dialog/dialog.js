@@ -178,6 +178,12 @@ export class JhDialog extends JhElement {
         min-height: 0;
         overflow-y: auto;
       }
+      :host([hide-dismiss-button]) .header:not(.display-slot) ~ .body {
+        padding-top: var(--jh-dimension-400);
+      }
+      .body:has(~ slot[name='jh-dialog-footer']:not(.display-slot)) {
+        padding-bottom: var(--jh-dimension-400);
+      }
       slot[name='jh-dialog-footer'] {
         color: var(
           --jh-dialog-footer-color-text,

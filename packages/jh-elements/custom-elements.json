@@ -16489,10 +16489,6 @@
               "name": "--jh-select-icon-color-fill"
             },
             {
-              "description": "The menu z-index. Defaults to `--jh-z-index-positive-1000`.",
-              "name": "--jh-select-menu-z-index"
-            },
-            {
               "description": "The menu border-radius. Defaults to `--jh-border-radius-200`.",
               "name": "--jh-select-menu-border-radius"
             },
@@ -16977,7 +16973,8 @@
               },
               "description": "Prevents the dropdown menu from automatically flipping its position when there is insufficient viewport space.",
               "default": "false",
-              "attribute": "flip-disabled"
+              "attribute": "flip-disabled",
+              "reflects": true
             },
             {
               "kind": "field",

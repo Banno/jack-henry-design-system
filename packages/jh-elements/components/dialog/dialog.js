@@ -147,6 +147,12 @@ export class JhDialog extends JhElement {
         flex: 1 1 auto;
         min-width: 0;
       }
+      :host(:not([hide-dismiss-button])) .header-content {
+        padding-top: max(
+          0px,
+          calc((var(--jh-dimension-800) - var(--jh-font-heading-medium-3-line-height)) / 2)
+        );
+      }
       ::slotted([slot='jh-dialog-header']) {
         margin: 0;
         color: inherit;

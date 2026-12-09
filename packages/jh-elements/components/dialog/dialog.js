@@ -147,6 +147,12 @@ export class JhDialog extends JhElement {
         flex: 1 1 auto;
         min-width: 0;
       }
+      :host(:not([hide-dismiss-button])) .header-content {
+        padding-top: max(
+          0px,
+          calc((var(--jh-dimension-800) - var(--jh-font-heading-medium-3-line-height)) / 2)
+        );
+      }
       ::slotted([slot='jh-dialog-header']) {
         margin: 0;
         color: inherit;
@@ -177,6 +183,12 @@ export class JhDialog extends JhElement {
         flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
+      }
+      :host([hide-dismiss-button]) .header:not(.display-slot) ~ .body {
+        padding-top: var(--jh-dimension-400);
+      }
+      .body:has(~ slot[name='jh-dialog-footer']:not(.display-slot)) {
+        padding-bottom: var(--jh-dimension-400);
       }
       slot[name='jh-dialog-footer'] {
         color: var(

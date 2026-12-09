@@ -232,6 +232,7 @@ export const FormAssociated = {
           ?checked=${args.checked}
           ?disabled=${args.disabled}
           ?indeterminate=${args.indeterminate}
+          ?invalid=${args.invalid}
           ?required=${args.required}
           ?novalidate=${args.novalidate}
           ?show-indicator=${args['show-indicator']}
@@ -267,6 +268,7 @@ FormAssociated.args = {
   'show-indicator': false,
   'error-text': 'Error message',
   indeterminate: false,
+  invalid: false,
   label: 'Label',
   disabled: false,
 };

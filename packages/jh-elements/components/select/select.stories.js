@@ -42,6 +42,10 @@ const storyStyles = css`
   width: 300px;
   margin-bottom: 20px;
 }
+.open-container {
+  width: 300px;
+  min-height: 400px;
+}
 .menu-flip-container {
   display: flex;
   flex-direction: column;
@@ -379,6 +383,29 @@ Empty.parameters = {
   actions: {
     disable: true
   },
+};
+
+export const Open = {
+  render: () => html`
+    <div class="open-container">
+      <jh-select label="Select an account" .options=${testOptions}></jh-select>
+    </div>
+  `,
+  play: async ({ canvasElement }) => {
+    const select = canvasElement.querySelector('jh-select');
+    await select.updateComplete;
+    // Focus first, as a real mouse click would, so the input shows its focus styles
+    select.shadowRoot.querySelector('input').focus();
+    select.shadowRoot.querySelector('.input-wrapper').click();
+  },
+};
+
+Open.argTypes = {
+  ...disableControls,
+};
+
+Open.parameters = {
+  styles: storyStyles,
 };
 
 export const MenuFlip = { render: (args) => html`

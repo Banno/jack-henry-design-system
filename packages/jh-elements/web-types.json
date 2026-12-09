@@ -10447,22 +10447,6 @@
           "description": "The overflow control icon color when enabled. Defaults to `--jh-color-content-brand-enabled`."
         },
         {
-          "name": "--jh-tab-group-nav-button-color-background-focus",
-          "description": "The overflow control background-color when in focus. Defaults to `--jh-color-container-brand-hover`."
-        },
-        {
-          "name": "--jh-tab-group-nav-button-color-border-focus",
-          "description": "The overflow control border-color when in focus. Defaults to `transparent`."
-        },
-        {
-          "name": "--jh-tab-group-nav-button-icon-color-fill-focus",
-          "description": "The overflow control icon color when in focus. Defaults to `--jh-color-content-brand-hover`."
-        },
-        {
-          "name": "--jh-tab-group-nav-button-color-focus",
-          "description": "The overflow control outline when it receives keyboard focus. Defaults to `--jh-border-focus-color`."
-        },
-        {
           "name": "--jh-tab-group-nav-button-color-background-hover",
           "description": "The overflow control background-color when hovered. Defaults to `--jh-color-container-brand-hover`."
         },

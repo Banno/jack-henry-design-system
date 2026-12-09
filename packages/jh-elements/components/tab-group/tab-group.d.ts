@@ -12,10 +12,6 @@
  * @cssprop --jh-tab-group-nav-button-color-background-enabled - The overflow control background-color when enabled. Defaults to `transparent`.
  * @cssprop --jh-tab-group-nav-button-color-border-enabled - The overflow control border-color when enabled. Defaults to `transparent`.
  * @cssprop --jh-tab-group-nav-button-icon-color-fill-enabled - The overflow control icon color when enabled. Defaults to `--jh-color-content-brand-enabled`.
- * @cssprop --jh-tab-group-nav-button-color-background-focus - The overflow control background-color when in focus. Defaults to `--jh-color-container-brand-hover`.
- * @cssprop --jh-tab-group-nav-button-color-border-focus - The overflow control border-color when in focus. Defaults to `transparent`.
- * @cssprop --jh-tab-group-nav-button-icon-color-fill-focus - The overflow control icon color when in focus. Defaults to `--jh-color-content-brand-hover`.
- * @cssprop --jh-tab-group-nav-button-color-focus - The overflow control outline when it receives keyboard focus. Defaults to `--jh-border-focus-color`.
  * @cssprop --jh-tab-group-nav-button-color-background-hover - The overflow control background-color when hovered. Defaults to `--jh-color-container-brand-hover`.
  * @cssprop --jh-tab-group-nav-button-color-border-hover - The overflow control border-color when hovered. Defaults to `transparent`.
  * @cssprop --jh-tab-group-nav-button-icon-color-fill-hover - The overflow control icon color when hovered. Defaults to `--jh-color-content-brand-hover`.

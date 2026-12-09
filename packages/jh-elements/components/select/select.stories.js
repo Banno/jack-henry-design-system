@@ -12,6 +12,7 @@ import "@jack-henry/jh-icons/icons-wc/icon-piggy-bank.js";
 import "@jack-henry/jh-icons/icons-wc/icon-arrow-up-small.js";
 import "@jack-henry/jh-icons/icons-wc/icon-arrow-down-small.js";
 import "../button/button.js";
+import "../dialog/dialog.js";
 import { US_STATES_FLAT } from '@jack-henry/jh-datasets/datasets/us-states-flat.js';
 import { US_STATES_GROUPED } from '@jack-henry/jh-datasets/datasets/us-states-grouped.js';
 import { manageSelectDataset } from '@jack-henry/jh-datasets/utils/manageDataset.js';
@@ -41,6 +42,10 @@ const storyStyles = css`
   width: 300px;
   margin-bottom: 20px;
 }
+.open-container {
+  width: 300px;
+  min-height: 400px;
+}
 .menu-flip-container {
   display: flex;
   flex-direction: column;
@@ -48,6 +53,14 @@ const storyStyles = css`
   height: 100vh;
   padding: 16px;
   width: 300px;
+  box-sizing: border-box;
+}
+.clipped-container {
+  width: 300px;
+  height: 160px;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px dashed var(--jh-border-control-color);
   box-sizing: border-box;
 }
 `;
@@ -278,6 +291,7 @@ export const Playground = { render: (args) => html`
     ?invalid=${args.invalid}
     label=${ifDefined(args.label === '' ? null : args.label)}
     name=${ifDefined(args.name === '' ? null : args.name)}
+    ?novalidate=${args.novalidate}
     menu-position=${args['menu-position']}
     ?readonly=${args.readonly}
     ?required=${args.required}
@@ -302,6 +316,7 @@ Playground.args = {
   invalid: false,
   label: 'Account',
   name: null,
+  novalidate: false,
   'menu-position': 'bottom',
   readonly: false,
   required: false,
@@ -368,6 +383,29 @@ Empty.parameters = {
   actions: {
     disable: true
   },
+};
+
+export const Open = {
+  render: () => html`
+    <div class="open-container">
+      <jh-select label="Select an account" .options=${testOptions}></jh-select>
+    </div>
+  `,
+  play: async ({ canvasElement }) => {
+    const select = canvasElement.querySelector('jh-select');
+    await select.updateComplete;
+    // Focus first, as a real mouse click would, so the input shows its focus styles
+    select.shadowRoot.querySelector('input').focus();
+    select.shadowRoot.querySelector('.input-wrapper').click();
+  },
+};
+
+Open.argTypes = {
+  ...disableControls,
+};
+
+Open.parameters = {
+  styles: storyStyles,
 };
 
 export const MenuFlip = { render: (args) => html`

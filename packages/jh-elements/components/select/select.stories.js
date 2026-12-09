@@ -287,6 +287,7 @@ export const Playground = { render: (args) => html`
     ?invalid=${args.invalid}
     label=${ifDefined(args.label === '' ? null : args.label)}
     name=${ifDefined(args.name === '' ? null : args.name)}
+    ?novalidate=${args.novalidate}
     menu-position=${args['menu-position']}
     ?readonly=${args.readonly}
     ?required=${args.required}
@@ -311,6 +312,7 @@ Playground.args = {
   invalid: false,
   label: 'Account',
   name: null,
+  novalidate: false,
   'menu-position': 'bottom',
   readonly: false,
   required: false,

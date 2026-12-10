@@ -10,7 +10,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Component Events
 
-In addition to standard DOM events (`click`, `keydown`, `focus`, etc.), many components dispatch their own `jh-` namespaced custom events to communicate changes in state or user interactions. Every component that extends `JhElement` dispatches these events through a shared dispatcher, so all custom events follow the same behavior and payload structure.
+In addition to standard DOM events (click, keydown, focus, etc.), many components dispatch their own jh- namespaced custom events to communicate state changes or user interactions. Everything extending JhElement routes these through a shared dispatcher, ensuring consistent behavior and payload structure.
 
 ## Listening for Events
 
@@ -43,26 +43,6 @@ Unless noted otherwise in a component's documentation, custom events are dispatc
 
 Every custom event includes an `event.detail` object organized into four standard categories. Components may add properties to these categories, and some events include additional categories.
 
-```javascript
-{
-  form: {
-    formName,   // name of the associated form, or null
-    name,       // name of the component, or null
-  },
-  state: {
-    value,      // current value of the component, or null
-    // ...component-specific state
-  },
-  reference: {
-    originHost, // tag name of the component that dispatched the event
-    // ...component-specific reference data
-  },
-  meta: {
-    timestamp,  // time the event was dispatched, in milliseconds (Date.now())
-  },
-}
-```
-
 <table>
   <thead>
     <tr>
@@ -90,9 +70,29 @@ Every custom event includes an `event.detail` object organized into four standar
   </tbody>
 </table>
 
+```javascript
+{
+  form: {
+    formName,   // name of the associated form, or null
+    name,       // name of the component, or null
+  },
+  state: {
+    value,      // current value of the component, or null
+    // ...component-specific state
+  },
+  reference: {
+    originHost, // tag name of the component that dispatched the event
+    // ...component-specific reference data
+  },
+  meta: {
+    timestamp,  // time the event was dispatched, in milliseconds (Date.now())
+  },
+}
+```
+
 ### Checking the Value
 
-`e.detail.state.value` contains the component's current value, including falsy values such as `0` and empty strings. It is `null` only when the component has no value. When checking whether a value is present, compare against `null` rather than relying on truthiness:
+`e.detail.state.value` contains the component's current value, including falsy values such as `0` and empty strings. It is `null` only when the component has no value or is undefined. When checking whether a value is present, compare against `null` rather than relying on truthiness:
 
 ```javascript
 handleChange(e) {

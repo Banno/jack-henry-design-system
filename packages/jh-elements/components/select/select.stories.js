@@ -153,7 +153,7 @@ export default {
     },
     readonly: {
       control: 'boolean',
-      description: 'Prevents users from changing the selected value. Removes all slotted content.',
+      description: 'Makes the field non-editable while keeping its value visible, focusable, and submitted with the form. Use `disabled` when the field should be excluded from the form.',
     },
     required: { control: 'boolean' },
     'show-indicator': { control: 'boolean' },

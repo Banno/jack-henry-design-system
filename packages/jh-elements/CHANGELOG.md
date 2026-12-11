@@ -1,5 +1,37 @@
 # @jack-henry/jh-elements
 
+## 2.7.0
+
+### Minor Changes
+
+- [#337](https://github.com/Banno/jack-henry-design-system/pull/337) [`b832eb3`](https://github.com/Banno/jack-henry-design-system/commit/b832eb340faa03eff9185d6547c20b1db7adb3ed) Thanks [@stephhubka](https://github.com/stephhubka)! - [badge] adds `appearance` (negative | neutral). Neutral is not customizable. The existing `--jh-badge-color-background-enabled` and `--jh-badge-color-text-enabled` hooks apply to the negative (default) appearance only. Docs clarify that `count="0"` renders "0".
+
+- [#417](https://github.com/Banno/jack-henry-design-system/pull/417) [`501b8ab`](https://github.com/Banno/jack-henry-design-system/commit/501b8ab7fea0c2fa0b91d462cc6cefbdc5606618) Thanks [@abissier](https://github.com/abissier)! - Reflects the input label.
+
+- [#424](https://github.com/Banno/jack-henry-design-system/pull/424) [`2b6e423`](https://github.com/Banno/jack-henry-design-system/commit/2b6e42381c555944e31d27f514716d788d00e4b6) Thanks [@abissier](https://github.com/abissier)! - Adds a `novalidate` attribute to the validation controller, `jh-input`, `jh-checkbox`, `jh-checkbox-group`, and `jh-radio-group` so consumers providing their own validation can opt out of the built-in `ValidationController`.
+
+- [#428](https://github.com/Banno/jack-henry-design-system/pull/428) [`89c11ef`](https://github.com/Banno/jack-henry-design-system/commit/89c11effdef1b229342ca5be776bc95c852aeda3) Thanks [@abissier](https://github.com/abissier)! - jh-dialog: adds padding to dialog body when header and footer are not present. Vertically centers the first line of the header with the small dismiss button.
+
+- [#425](https://github.com/Banno/jack-henry-design-system/pull/425) [`71aa4c9`](https://github.com/Banno/jack-henry-design-system/commit/71aa4c9358e9b0737e3e29671fe8d919bb1b7ea7) Thanks [@mayabuserde](https://github.com/mayabuserde)! - [Select] move to native popover API.
+
+- [#418](https://github.com/Banno/jack-henry-design-system/pull/418) [`28f0ad2`](https://github.com/Banno/jack-henry-design-system/commit/28f0ad275f4e4cf6bbc1d25e64e2ee211e82069f) Thanks [@mayabuserde](https://github.com/mayabuserde)! - Add tab component
+
+- [#420](https://github.com/Banno/jack-henry-design-system/pull/420) [`1868faa`](https://github.com/Banno/jack-henry-design-system/commit/1868faa7d00392e4e56c74543385ba5accde8ac8) Thanks [@mayabuserde](https://github.com/mayabuserde)! - Add tab group component
+
+- [#419](https://github.com/Banno/jack-henry-design-system/pull/419) [`a8264de`](https://github.com/Banno/jack-henry-design-system/commit/a8264def8d4e74dc28b4ce94e0b37737b88cca45) Thanks [@mayabuserde](https://github.com/mayabuserde)! - Add tab panel component
+
+- [#427](https://github.com/Banno/jack-henry-design-system/pull/427) [`f7bfaa1`](https://github.com/Banno/jack-henry-design-system/commit/f7bfaa1bab79d8ea49044c3d5f7a41666de262f2) Thanks [@abissier](https://github.com/abissier)! - Event API: e.detail.state.value now preserves falsy values (0, '', false) instead of returning null.
+
+### Patch Changes
+
+- [#430](https://github.com/Banno/jack-henry-design-system/pull/430) [`4ff00f6`](https://github.com/Banno/jack-henry-design-system/commit/4ff00f62f79739c014f9b1f1fed89fab544375d5) Thanks [@stephhubka](https://github.com/stephhubka)! - Fix five @cssprop names with a trailing dash in tag and radio, use the same readonly description on jh-input, jh-select, and jh-textarea, and remove the Tag truncation section from the tag group docs.
+
+- [#423](https://github.com/Banno/jack-henry-design-system/pull/423) [`d0ff529`](https://github.com/Banno/jack-henry-design-system/commit/d0ff52933fc9185f6774ccabbe576a1160eaa47a) Thanks [@mayabuserde](https://github.com/mayabuserde)! - [Select] Correct styling hooks that were not working.
+
+- [#432](https://github.com/Banno/jack-henry-design-system/pull/432) [`40931da`](https://github.com/Banno/jack-henry-design-system/commit/40931da128b24b38e9a2779f0372f0254d01c832) Thanks [@mayabuserde](https://github.com/mayabuserde)! - Bump dev dependencies and apply overrides to clear vulnerabilities.
+
+- [#404](https://github.com/Banno/jack-henry-design-system/pull/404) [`6ebdb63`](https://github.com/Banno/jack-henry-design-system/commit/6ebdb6387ff44e7b67cfeb630feca50284e5dc4b) Thanks [@stephhubka](https://github.com/stephhubka)! - jh-select: 4px offset between input and menu (visual change)
+
 ## 2.6.0
 
 ### Minor Changes

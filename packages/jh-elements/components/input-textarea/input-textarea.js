@@ -200,7 +200,7 @@ export class JhInputTextarea extends JhInput {
      */
     this.wrap = null;
     /**
-     * Prevents users from changing the input value.
+     * Makes the field non-editable while keeping its value visible, focusable, and submitted with the form. Use `disabled` when the field should be excluded from the form.
      * @type {boolean}
      */
     this.readonly = false;

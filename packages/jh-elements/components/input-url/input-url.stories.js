@@ -30,6 +30,7 @@ const disableControls = {
   maxlength: { control: { disable: true } },
   minlength: { control: { disable: true } },
   name: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   prefix: { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },
@@ -215,6 +216,7 @@ export const Playground = { render: (args) => html`
     name=${ifDefined(args.name || args.name === '' ? null : args.name)}
     prefix=${ifDefined(args.prefix === '' ? null : args.prefix)}
     ?readonly=${args.readonly}
+    ?novalidate=${args.novalidate}
     ?required=${args.required}
     ?show-char-count=${args['show-char-count']}
     ?show-clear-button=${args['show-clear-button']}
@@ -253,6 +255,7 @@ export const Playground = { render: (args) => html`
     suffix: null,
     value: null,
     pattern: null,
+    novalidate: false,
   };
 
 Playground.parameters = {

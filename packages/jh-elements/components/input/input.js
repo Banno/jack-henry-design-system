@@ -411,10 +411,11 @@ export class JhInput extends JhElement {
       inputMask: { type: String, attribute: 'input-mask' },
       inputmode: { type: String },
       invalid: { type: Boolean, reflect: true },
-      label: { type: String },
+      label: { type: String, reflect: true },
       maxlength: { type: Number },
       minlength: { type: Number },
       name: { type: String },
+      novalidate: { type: Boolean, reflect: true },
       pattern: { type: String },
       prefix: { type: String },
       readonly: { type: Boolean },
@@ -530,6 +531,12 @@ export class JhInput extends JhElement {
      */
     this.name = null;
     /**
+     * Opts the input out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    this.novalidate = false;
+    /**
      * Sets the pattern attribute on the input field.
      * @type {string | null}
      */
@@ -539,7 +546,10 @@ export class JhInput extends JhElement {
      * @type {string | null} 
      */
     this.prefix = null;
-    /** @type {boolean} */
+    /**
+     * Makes the field non-editable while keeping its value visible, focusable, and submitted with the form. Use `disabled` when the field should be excluded from the form.
+     * @type {boolean}
+     */
     this.readonly = false;
     /**
      * Indicates a value is required.

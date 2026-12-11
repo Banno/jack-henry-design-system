@@ -32,6 +32,7 @@ const disableControls = {
   maxlength: { control: { disable: true } },
   minlength: { control: { disable: true } },
   name: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   prefix: { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },
@@ -199,6 +200,7 @@ export const Playground = {
       maxlength=${ifDefined(args.maxlength ? args.maxlength :  null)}
       minlength=${ifDefined(args.minlength ? args.minlength : null)}
       name=${ifDefined(args.name || args.name === '' ? null : args.name)}
+      ?novalidate=${args.novalidate}
       prefix=${ifDefined(args.prefix === '' ? null : args.prefix)}
       ?readonly=${args.readonly}
       ?required=${args.required}
@@ -225,6 +227,7 @@ Playground.args = {
   'show-char-count': false,
   required: false,
   label: 'Transactions',
+  novalidate: false,
   enterkeyhint: null,
   'error-text': 'Error text',
   'helper-text': 'Search by merchant, category, or amount',

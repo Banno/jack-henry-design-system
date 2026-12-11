@@ -20,4 +20,10 @@ export const deprecations = {
     //     cssProperties: {'--jh-notification-action-color-background-active': 'The `--jh-notification-action-color-background-active` CSS property is deprecated.'},
     //     events: {'jh-dismiss': { prependToDescription: 'The `jh-dismiss` event is deprecated.' }}
     // }
+    JhSelect: {
+        cssProperties: {
+            '--jh-select-item-color-background': 'Use `--jh-select-item-color-background-enabled` instead.',
+
+        }
+    }
 };

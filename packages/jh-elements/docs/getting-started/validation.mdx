@@ -121,6 +121,22 @@ When the parent `<form>` is reset, design system form controls automatically:
 
 *Note*: Resetting a form does not restore the control's value. Unlike native `<input>` elements (which revert to `defaultValue` or `defaultChecked`), design system controls leave `value` and `checked` unchanged on reset.
 
+### Opting Out of Built-In Validation
+
+If your application provides its own validation, add the `novalidate` attribute (or set the `novalidate` property) on the form control to disable the built-in validation:
+
+```html
+<jh-input label="Username" required novalidate></jh-input>
+```
+
+While `novalidate` is set, the component:
+
+- Doesn't run any validation rules on `focusout` and never dispatches `jh-invalid`.
+- Never sets or clears `invalid`, leaving it fully under your control. Set `invalid` and `error-text` from your own validation logic to display error messaging.
+- Clears its `ElementInternals` validity state, so `.checkValidity()` reports valid and the parent `<form>` isn't blocked from submitting.
+
+Constraint attributes such as `required` or `maxlength` can still be set; they're simply not enforced by the design system.
+
 ### Demo
 
 Tab (or click) through the fields below to trigger `focusout` validation and see the `jh-invalid` listener populate contextual `error-text` messages:
@@ -136,6 +152,7 @@ Once added, the controller:
 - Reads the same [validation properties](#validation-properties) from the host (e.g. `required`, `minlength`, `min-required`).
 - Runs validation on `focusout`, once focus has truly left the control (or, for groups, left the whole group).
 - On failure, sets the host's `invalid` property, updates its `ElementInternals` validity state, and dispatches the same `jh-invalid` event, so consumers can handle errors from your component the same way they would for design system components.
+- Skips validation entirely while the host's `novalidate` property is `true`. To support [opting out](#opting-out-of-built-in-validation) in your component, declare `novalidate: { type: Boolean, reflect: true }`.
 
 ### Host Requirements
 

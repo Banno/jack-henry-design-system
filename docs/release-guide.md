@@ -104,19 +104,15 @@ Represents the last release candidate version where no major issues were found. 
 
 ## Breaking changes
 
--Breaking changes are defined as any change that will introduce code incompatibility or changes in style that require an author to implement updates in order to ensure the application will function or appear as expected. Some examples include:
-+A breaking change is any change that requires an author to update their code for the application to function or render as expected. Some examples include:
+A breaking change is any change that requires an author to update their code for the application to function or render as expected. Some examples include:
  
--Code deprecations such as tokens, properties, events, or components.
-+Removing a token, CSS custom property, attribute, property, event, slot, or component. Marking one as deprecated is not breaking; see Deprecations.
+- Removing a token, CSS custom property, attribute, property, event, slot, or component. Marking one as deprecated is not breaking; see Deprecations (below).
  
--Renaming any part of a component’s public interface such as its tag name, an attribute, a property, or event.
-+Renaming any part of a component’s public interface such as its tag name, an attribute, a property, an event, a slot, or a CSS custom property.
+- Renaming any part of a component’s public interface such as its tag name, an attribute, a property, an event, a slot, or a CSS custom property.
  
--Style changes that include spatial, color, and typography.
-+Changing a component’s default behavior so that existing markup does something different.
-+
-+Visual changes that leave the public interface intact — spacing, color, typography, elevation, and state styling — are not breaking. They ship in minor releases and are called out in the release notes. Authors who run visual regression tests should expect snapshot updates on minor releases.
+- Changing a component’s default behavior so that existing markup does something different.
+
+Visual changes that leave the public interface intact — spacing, color, typography, elevation, and state styling — are not breaking. They ship in minor releases and are called out in the release notes. Authors who run visual regression tests should expect snapshot updates on minor releases.
  
 Breaking changes will result in a major version increase and will include a migration plan to assist authors in upgrading to the new version. 
 

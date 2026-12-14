@@ -469,6 +469,10 @@ export class JhCheckbox extends JhElement {
       name: {
         type: String,
       },
+      novalidate: {
+        type: Boolean,
+        reflect: true,
+      },
       required: {
         type: Boolean,
         reflect: true,
@@ -526,6 +530,12 @@ export class JhCheckbox extends JhElement {
      * @type {string | null}
      */
     this.name = null;
+    /**
+     * Opts the checkbox out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    this.novalidate = false;
     /**
      * Indicates a selection is required.
      * @type {boolean}

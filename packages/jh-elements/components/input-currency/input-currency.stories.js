@@ -32,6 +32,7 @@ const disableControls = {
   max: { control: { disable: true } },
   min: { control: { disable: true } },
   name: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   pattern: { control: { disable: true } },
   prefix: { control: { disable: true } },
   readonly: { control: { disable: true } },

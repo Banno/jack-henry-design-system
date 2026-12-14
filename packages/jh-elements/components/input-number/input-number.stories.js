@@ -29,6 +29,7 @@ const disableControls = {
   invalid: { control: { disable: true } },
   label: { control: { disable: true } },
   name: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   prefix: { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },

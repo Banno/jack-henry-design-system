@@ -46,6 +46,7 @@ const disableControls = {
   prefix: { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   suffix: { control: { disable: true } },
   'show-char-count': { control: { disable: true } },
   'show-clear-button': { control: { disable: true } },
@@ -150,6 +151,9 @@ export default {
       control: 'boolean',
     },
     required: {
+      control: 'boolean',
+    },
+    novalidate: {
       control: 'boolean',
     },
     'show-char-count': {
@@ -262,6 +266,7 @@ export const Playground = { render: (args) => html`
   prefix=${ifDefined(args.prefix === '' ? null : args.prefix)}
   ?readonly=${args.readonly}
   ?required=${args.required}
+  ?novalidate=${args.novalidate}
   ?show-char-count=${args['show-char-count']}
   ?show-clear-button=${args['show-clear-button']}
   ?show-indicator=${args['show-indicator']}
@@ -282,6 +287,7 @@ Playground.args = {
   'show-clear-button': true,
   'show-char-count': false,
   required: false,
+  novalidate: false,
   label: 'Label',
   enterkeyhint: null,
   'error-text': 'Error text',
@@ -389,7 +395,7 @@ export const CharacterCount = {
       helper-text=${args['helper-text']} 
       error-text=${args['error-text']} 
       ?show-char-count=${args['show-char-count']} 
-      maxlength=${args.maxlength}
+      maxlength=${ifDefined(args.maxlength ? args.maxlength :  null)}
     ></jh-input>
   `
 };
@@ -416,7 +422,7 @@ export const InputMask = { render: (args) => html`
     label='Phone Number' 
     helper-text='10 digit, (999) 999-9999'
     input-mask=${args['input-mask']} 
-    maxlength=${args.maxlength}
+    maxlength=${ifDefined(args.maxlength ? args.maxlength :  null)}
     ?show-char-count=${args['show-char-count']}></jh-input>
 `};
 

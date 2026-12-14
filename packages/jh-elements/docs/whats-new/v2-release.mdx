@@ -44,9 +44,9 @@ DX was a major focus of this release and we introduce a number of enhancements a
 
 Provides a collection of common datasets and utilities for use with design system components, such as `jh-select`. Includes pre-built datasets such as US states (available in flat and grouped formats) and a `manageDataset` utility to process datasets with initial values and disabled items.
 
-### jh-validate package (coming soon)
+### jh-validate controller
 
-We're introducing our validation library mixin that authors can use to add validation to their non design system components. This mixin is utilized by our form components, providing validation support. 
+We're introducing our validation controller that authors can use to add validation to their non design system components. This controller is utilized by our form components, providing validation support. 
 
 ### JhElement Base Class
 
@@ -57,7 +57,7 @@ Please note that `JhElement` serves strictly as a foundational class and is **no
 
 All components are now leveraging Lit 3.3.1. The upgrade is considered a potential breaking change as some build tools, particularly Webpack 4, may encounter compatibility issues. See our migration guide for additional details.
 
-### Improved TypeScript Support (coming soon)
+### Improved TypeScript Support
 
 In v2 we've improved our TypeScript support by adding type definitions for all components and properties in dedicated d.ts files.
 In addition, we provide instructions for authors on how to leverage `lit-plugin` in VSCode to make the most of the TypeScript support.

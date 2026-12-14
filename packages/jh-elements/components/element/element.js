@@ -53,7 +53,8 @@ export class JhElement extends LitElement {
         name: this.name || null,
       },
       state: {
-        value: this.value || null,
+        // ensure falsy values are preserved
+        value: this.value ?? null,
       },
       reference: {
         originHost: this.localName, 

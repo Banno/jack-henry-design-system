@@ -178,6 +178,10 @@ export class JhRadioGroup extends JhElement {
         type: Boolean,
         reflect: true,
       },
+      novalidate: {
+        type: Boolean,
+        reflect: true,
+      },
       orientation: {
         type: String,
         reflect: true,
@@ -238,6 +242,12 @@ export class JhRadioGroup extends JhElement {
      * @type {boolean}
      */
     this.required = false;
+    /**
+     * Opts the radio group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    this.novalidate = false;
     /**
      * Determines the orientation of the radio group.
      * @type { 'vertical' | 'horizontal' }

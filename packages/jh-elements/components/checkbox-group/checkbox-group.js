@@ -183,6 +183,10 @@ export class JhCheckboxGroup extends JhElement {
         type: Boolean,
         reflect: true,
       },
+      novalidate: {
+        type: Boolean,
+        reflect: true,
+      },
       orientation: {
         type: String,
         reflect: true,
@@ -246,6 +250,12 @@ export class JhCheckboxGroup extends JhElement {
      * @type {boolean}
      */
     this.required = false;
+    /**
+     * Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    this.novalidate = false;
     /**
      * Determines the orientation of the checkbox group.
      * @type { 'vertical' | 'horizontal' }

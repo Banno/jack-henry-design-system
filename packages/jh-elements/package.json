@@ -7,6 +7,8 @@
     "url": "git+https://github.com/Banno/jack-henry-design-system.git"
   },
   "customElements": "custom-elements.json",
+  "web-types": "web-types.json",
+  "type": "module",
   "contributors": [
     "Audrey Bissiere-Grote",
     "Brad McCormick",
@@ -15,36 +17,41 @@
   "license": "Apache-2.0",
   "files": [
     "components/**/!(*.stories).js",
+    "components/**/*.d.ts",
+    "controllers",
     "utils",
     "custom-elements.json",
-    "index.d.ts",
+    "web-types.json",
     "jsconfig.json",
     "NOTICE"
   ],
   "scripts": {
-    "generate": "hygen component new",
+    "generate": "node scripts/component-generation/generate-component.js",
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build",
-    "analyze": "wca analyze components --format json --outFile custom-elements.json && node scripts/process-deprecated.js",
+    "analyze": "cem analyze --config scripts/custom-elements-manifest.config.js && node scripts/generate-web-types.js",
+    "types": "find components -name '*.d.ts' -delete && tsc -p tsconfig.build.json && node scripts/generate-tag-maps.js",
+    "define": "pnpm run analyze && pnpm run types",
     "prepack": "cp ../../NOTICE .",
     "postpack": "rm -f NOTICE"
   },
   "dependencies": {
-    "@jack-henry/jh-tokens": "workspace:3.0.0-beta.0",
     "@jack-henry/jh-icons": "workspace:3.0.0-beta.0",
+    "@jack-henry/jh-tokens": "workspace:3.0.0-beta.0",
     "lit": "3.3.1"
   },
   "devDependencies": {
+    "@custom-elements-manifest/analyzer": "0.10.8",
     "@jack-henry/jh-datasets": "workspace:3.0.0-beta.0",
-    "@storybook/addon-a11y": "10.4.0",
-    "@storybook/web-components-vite": "10.4.0",
+    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/addon-docs": "10.6.10",
+    "@storybook/web-components-vite": "10.6.10",
     "chromatic": "18.1.0",
-    "hygen": "6.2.11",
-    "storybook": "10.4.0",
+    "custom-element-jet-brains-integration": "1.7.0",
+    "storybook": "10.6.10",
     "storybook-addon-tag-badges": "3.1.0",
-    "web-component-analyzer": "1.1.6",
-    "vite": "6.4.3",
-    "@storybook/addon-docs": "10.4.0",
-    "storybook-dark-mode": "5.0.0"
+    "storybook-dark-mode": "5.0.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
   }
 }

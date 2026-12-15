@@ -12,6 +12,7 @@ import "@jack-henry/jh-icons/icons-wc/icon-piggy-bank.js";
 import "@jack-henry/jh-icons/icons-wc/icon-arrow-up-small.js";
 import "@jack-henry/jh-icons/icons-wc/icon-arrow-down-small.js";
 import "../button/button.js";
+import "../dialog/dialog.js";
 import { US_STATES_FLAT } from '@jack-henry/jh-datasets/datasets/us-states-flat.js';
 import { US_STATES_GROUPED } from '@jack-henry/jh-datasets/datasets/us-states-grouped.js';
 import { manageSelectDataset } from '@jack-henry/jh-datasets/utils/manageDataset.js';
@@ -41,6 +42,10 @@ const storyStyles = css`
   width: 300px;
   margin-bottom: 20px;
 }
+.open-container {
+  width: 300px;
+  min-height: 400px;
+}
 .menu-flip-container {
   display: flex;
   flex-direction: column;
@@ -48,6 +53,14 @@ const storyStyles = css`
   height: 100vh;
   padding: 16px;
   width: 300px;
+  box-sizing: border-box;
+}
+.clipped-container {
+  width: 300px;
+  height: 160px;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px dashed var(--jh-border-control-color);
   box-sizing: border-box;
 }
 `;
@@ -63,6 +76,7 @@ const disableControls = {
   label: { control: { disable: true } },
   name: { control: { disable: true } },
   'menu-position': { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   options: { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },
@@ -70,6 +84,9 @@ const disableControls = {
   size: { control: { disable: true } },
   value: { control: { disable: true } },
   'flip-disabled': { control: { disable: true } },
+  searchable: { control: { disable: true } },
+  'no-results-text': { control: { disable: true } },
+  'allow-custom': { control: { disable: true } },
 }
 
 function logCustomEvent(name, e) {
@@ -95,7 +112,7 @@ export default {
       (story) => html`
         <div class="story-decorator"
           @jh-change=${(e) => logCustomEvent('jh-change', e)}
-          @jh-select=${(e) => logCustomEvent('jh-select', e)}
+          @jh-custom-add=${(e) => logCustomEvent('jh-custom-add', e)}
         >
           ${story()}
         </div>
@@ -136,7 +153,7 @@ export default {
     },
     readonly: {
       control: 'boolean',
-      description: 'Prevents users from changing the selected value. Removes all slotted content.',
+      description: 'Makes the field non-editable while keeping its value visible, focusable, and submitted with the form. Use `disabled` when the field should be excluded from the form.',
     },
     required: { control: 'boolean' },
     'show-indicator': { control: 'boolean' },
@@ -149,6 +166,18 @@ export default {
       description: 'Sets the value of the select programmatically.',
     },
     'flip-disabled': { control: 'boolean' },
+    searchable: {
+      control: 'boolean',
+      description: 'Allows users to type in the input field to filter the list of options.',
+    },
+    'no-results-text': {
+      control: 'text',
+      description: 'Sets the message shown in the menu when a search returns no matching options. Only applies when `searchable` is set.',
+    },
+    'allow-custom': {
+      control: 'boolean',
+      description: 'Allows users to enter custom values that are not present in the list of options.',
+    },
     // Hide inherited jh-input slots
     'jh-input-right': { table: { disable: true } },
     'jh-input-left': { table: { disable: true } },
@@ -159,18 +188,24 @@ export default {
     'enterkeyhint': { table: { disable: true } },
     'hide-left-slot': { table: { disable: true } },
     'hide-right-slot': { table: { disable: true } },
+    'horizontal-align': { table: { disable: true } },
     'input-mask': { table: { disable: true } },
     'inputmode': { table: { disable: true } },
     'maxlength': { table: { disable: true } },
     'minlength': { table: { disable: true } },
+    pattern: { table: { disable: true } },
+    prefix: { table: { disable: true } },
     'show-char-count': { table: { disable: true } },
     'show-clear-button': { table: { disable: true } },
+    suffix: { table: { disable: true } },
     // Hide inherited jh-input events not relevant to select
     'jh-select': { table: { disable: true } },
     'jh-input': { table: { disable: true } },
     'jh-maxlength': { table: { disable: true } },
     'jh-input:clear-button-click': { table: { disable: true } },
     // Hide inherited jh-input CSS custom properties
+    '--jh-input-prefix-color-text': { table: { disable: true } },
+    '--jh-input-suffix-color-text': { table: { disable: true } },
     '--jh-input-label-color-text': { table: { disable: true } },
     '--jh-input-field-color-background': { table: { disable: true } },
     '--jh-input-field-color-border-enabled': { table: { disable: true } },
@@ -178,7 +213,6 @@ export default {
     '--jh-input-color-focus': { table: { disable: true } },
     '--jh-input-field-color-border-focus': { table: { disable: true } },
     '--jh-input-field-color-border-hover': { table: { disable: true } },
-    '--jh-input-field-color-border-active': { table: { disable: true } },
     '--jh-input-field-color-border-disabled': { table: { disable: true } },
     '--jh-input-opacity-disabled': { table: { disable: true } },
     '--jh-input-field-color-border-error': { table: { disable: true } },
@@ -213,9 +247,41 @@ Overview.argTypes = {
   ...disableControls,
 };
 
+export const Searchable = { render: (args) => html`
+  <div class="select-container">
+    <jh-select searchable label="Select a state" helper-text="Type to filter the options" .options=${US_STATES_FLAT}></jh-select>
+  </div>
+`};
+
+Searchable.tags = ['new'];
+
+Searchable.argTypes = {
+  ...disableControls,
+};
+
+Searchable.parameters = {
+  styles: storyStyles,
+};
+
+export const CustomValues = { render: (args) => html`
+  <div class="select-container">
+    <jh-select searchable allow-custom label="Select an account" helper-text="Type to filter, or enter a custom value" .options=${testOptions} value="cc-travel"></jh-select>
+  </div>
+`};
+
+CustomValues.tags = ['new'];
+
+CustomValues.argTypes = {
+  ...disableControls,
+};
+
+CustomValues.parameters = {
+  styles: storyStyles,
+};
+
 export const Playground = { render: (args) => html`
   <div class="select-container">
-  <jh-select
+  <jh-select ?allow-custom=${args['allow-custom']}
     accessible-label=${ifDefined(args['accessible-label'] === '' ? null : args['accessible-label'])}
     ?disabled=${args.disabled}
     error-text=${ifDefined(args['error-text'] === '' ? null : args['error-text'])}
@@ -225,12 +291,15 @@ export const Playground = { render: (args) => html`
     ?invalid=${args.invalid}
     label=${ifDefined(args.label === '' ? null : args.label)}
     name=${ifDefined(args.name === '' ? null : args.name)}
+    ?novalidate=${args.novalidate}
     menu-position=${args['menu-position']}
     ?readonly=${args.readonly}
     ?required=${args.required}
     ?show-indicator=${args['show-indicator']}
     size=${args.size}
     ?flip-disabled=${args['flip-disabled']}
+    ?searchable=${args.searchable}
+    no-results-text=${ifDefined(args['no-results-text'] === '' ? null : args['no-results-text'])}
     .options=${testOptions}
     value=${args.value}
   ></jh-select>
@@ -239,8 +308,6 @@ export const Playground = { render: (args) => html`
 
 Playground.args = {
   'accessible-label': null,
-  'accessible-label-clear-button': null,
-  autocomplete: null,
   disabled: false,
   'error-text': 'Error text',
   'helper-text': 'Helper text',
@@ -249,13 +316,16 @@ Playground.args = {
   invalid: false,
   label: 'Account',
   name: null,
+  novalidate: false,
   'menu-position': 'bottom',
   readonly: false,
   required: false,
-  'show-clear-button': false,
+  'allow-custom': false,
   'show-indicator': false,
   size: 'medium',
   'flip-disabled': false,
+  searchable: false,
+  'no-results-text': 'No results found.',
   value: "",
 };
 
@@ -309,6 +379,32 @@ Empty.argTypes = {
 };
 
 Empty.parameters = {
+  styles: storyStyles,
+  actions: {
+    disable: true
+  },
+};
+
+export const Open = {
+  render: () => html`
+    <div class="open-container">
+      <jh-select label="Select an account" .options=${testOptions}></jh-select>
+    </div>
+  `,
+  play: async ({ canvasElement }) => {
+    const select = canvasElement.querySelector('jh-select');
+    await select.updateComplete;
+    // Focus first, as a real mouse click would, so the input shows its focus styles
+    select.shadowRoot.querySelector('input').focus();
+    select.shadowRoot.querySelector('.input-wrapper').click();
+  },
+};
+
+Open.argTypes = {
+  ...disableControls,
+};
+
+Open.parameters = {
   styles: storyStyles,
 };
 

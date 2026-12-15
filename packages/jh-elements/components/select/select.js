@@ -12,16 +12,17 @@ import '../list-item/list-item.js';
 import '../list-group/list-group.js';
 import '@jack-henry/jh-icons/icons-wc/icon-chevron-up-small.js';
 import '@jack-henry/jh-icons/icons-wc/icon-chevron-down-small.js';
+import '@jack-henry/jh-icons/icons-wc/icon-plus.js';
 import { JhFilter } from './filtering.js';
 
 /**
- * Select
- * @customElement jh-select
- *
+ * The select component allows users to choose a single option from a list of predefined values.
+ * 
+ * [Select Storybook Documentation](https://main--68f8e6a25b256d0ef89b13e6.chromatic.com/?path=/docs/components-select--docs)
+ * 
  * @cssprop --jh-select-input-field-border-radius - The input field border radius. Defaults to `--jh-border-radius-100`.
  * @cssprop --jh-select-input-field-color-background - The input field background-color. Defaults to `--jh-color-container-primary-enabled`.
  * @cssprop --jh-select-icon-color-fill - The select icons color. Defaults to `--jh-color-content-secondary-enabled`.
- * @cssprop --jh-select-menu-z-index - The menu z-index. Defaults to `--jh-z-index-positive-1000`.
  * @cssprop --jh-select-menu-border-radius - The menu border-radius. Defaults to `--jh-border-radius-200`.
  * @cssprop --jh-select-menu-shadow - The menu box-shadow. Defaults to `--jh-shadow-high`.
  * @cssprop --jh-select-menu-color-background - The menu container background-color. Defaults to `--jh-color-container-primary-enabled`.
@@ -39,7 +40,6 @@ import { JhFilter } from './filtering.js';
  * @cssprop --jh-select-input-field-color-border-focus - The input field border-color when in focus. Defaults to `--jh-color-content-brand-hover`.
  * @cssprop --jh-select-input-color-focus - The input field outline when it receives keyboard focus. Defaults to `--jh-border-focus-color`.
  * @cssprop --jh-select-input-field-color-border-hover - The input field border-color when hovered. Defaults to `--jh-color-content-brand-hover`.
- * @cssprop --jh-select-input-field-color-border-active - The input field border-color when active. Defaults to `--jh-color-content-brand-active`.
  * @cssprop --jh-select-input-field-color-border-disabled - The input field border-color when disabled. Defaults to `--jh-border-control-color`.
  * @cssprop --jh-select-opacity-disabled - The select opacity when disabled. Defaults to `--jh-opacity-disabled`.
  * @cssprop --jh-select-error-color-text - The error message text color. Defaults to `jh-color-content-negative-enabled`.
@@ -47,6 +47,7 @@ import { JhFilter } from './filtering.js';
  * @cssprop --jh-select-item-space-padding-right - The list item right padding. Defaults to `--jh-dimension-600`.
  * @cssprop --jh-select-item-space-padding-left - The list item left padding. Defaults to `--jh-dimension-600`.
  * @cssprop --jh-select-item-color-text - The list item text color. Defaults to `--jh-color-content-primary-enabled`.
+ * @cssprop --jh-select-item-color-background-enabled - The list item background color. Defaults to `transparent`.
  * @cssprop --jh-select-item-color-background - The list item background color. Defaults to `transparent`.
  * @cssprop --jh-select-item-color-background-focus - The list item background color when focused. Defaults to `--jh-color-container-primary-hover`.
  * @cssprop --jh-select-item-color-focus - The list item outline color when focused. Defaults to `--jh-border-focus-color`.
@@ -55,36 +56,49 @@ import { JhFilter } from './filtering.js';
  * @cssprop --jh-select-item-color-background-selected - The list item background color when selected. Defaults to `--jh-color-container-primary-selected`.
  * @cssprop --jh-select-item-color-border-selected - The list item border color when selected. Defaults to `--jh-border-selected-color`.
  * @cssprop --jh-select-item-space-padding-left-indent - The additional left padding for grouped list items. Defaults to `--jh-dimension-200`.
+ * @cssprop --jh-select-item-icon-color-fill - The list item icon color, such as the custom-add option icon. Defaults to `--jh-color-content-secondary-enabled`.
+ * @cssprop --jh-select-no-results-color-text - The text color for the "no results" message. Defaults to `--jh-color-content-secondary-enabled`.
  *
  * @slot jh-select-trigger-left - Use to insert an element such as an icon on the left side of the select input field.
  * @slot jh-select-trigger-open - Use to replace the default chevron icon displayed when the select menu is open.
  * @slot jh-select-trigger-closed - Use to replace the default chevron icon displayed when the select menu is closed.
  *
  * @event jh-change - Dispatched when the selected value changes. Event payload includes the `value` and can be accessed via `e.detail.state.value`.
- */
+ * @event jh-custom-add - Dispatched when a user commits a custom value not present in `options`. The value is available via `e.detail.state.value`. Authors can listen to persist the value into `options`. 
+ * 
+ * @customElement jh-select
+*/
 export class JhSelect extends JhInput {
-  /** @type {?string} */
+  /** @type {string | null} */
   #displayValue = null;
   /** @type {string} */
   #buffer = '';
-  /** @type {?number} */
+  /** @type {number | null} */
   #timer = null;
-  /** @type {?number} */
+  /** @type {number | null} */
   #activeIndex = null;
   /** @type {boolean} */
   #open = false;
   /** @type {Array} All options flattened — source of truth, rebuilt only when options change */
   #allOptions = [];
-  /** @type {Array} Currently visible/navigable options — same as #allOptions until search is added */
+  /** @type {Array} Currently visible/navigable options — filtered subset of #allOptions when searching */
   #flatOptions = [];
+  /** @type {?string} Current search query when searchable; null when not actively searching */
+  #searchTerm = null;
+  /** @type {Array} Custom values committed this session — kept in the list until reload */
+  #customOptions = [];
+  /** @type {boolean} True only while the active item is driven by arrow-key navigation, to gate the focus ring */
+  #keyboardNav = false;
+  /** @type {string} Prefix shown before the typed value on the custom "add" option */
+  #useText = 'Use';
+  /** @type {string} Politely-announced status text (result count / no-results) for screen readers */
+  #liveMessage = '';
+  /** @type {number | null} */
+  #announceTimer = null;
   /** @type {(e: Event) => void} */
   #boundDocumentClick;
-  /** @type {(e: Event) => void} */
-  #boundDocumentScroll;
-
-  get #inputWrapper() {
-    return this.renderRoot?.querySelector('.input-wrapper');
-  }
+  /** @type {() => void} */
+  #boundWindowBlur;
 
   get #menuContainer() {
     return this.renderRoot?.querySelector('.menu-container');
@@ -98,7 +112,6 @@ export class JhSelect extends JhInput {
           --jh-input-field-border-radius: var(--jh-select-input-field-border-radius);
           --jh-input-field-color-background: var(--jh-select-input-field-color-background);
           --jh-icon-color-fill: var(--jh-select-icon-color-fill);
-          --jh-menu-z-index: var(--jh-select-menu-z-index);
           --jh-menu-border-radius: var(--jh-select-menu-border-radius);
           --jh-menu-shadow: var(--jh-select-menu-shadow);
           --jh-menu-color-background: var(--jh-select-menu-color-background);
@@ -113,7 +126,6 @@ export class JhSelect extends JhInput {
           --jh-input-field-color-border-focus: var(--jh-select-input-field-color-border-focus);
           --jh-input-color-focus: var(--jh-select-input-color-focus);
           --jh-input-field-color-border-hover: var(--jh-select-input-field-color-border-hover);
-          --jh-input-field-color-border-active: var(--jh-select-input-field-color-border-active);
           --jh-input-field-color-border-disabled: var(
             --jh-select-input-field-color-border-disabled
           );
@@ -122,32 +134,55 @@ export class JhSelect extends JhInput {
           --jh-list-item-size-height: var(--jh-select-item-size-height);
           --jh-list-item-space-padding-right: var(--jh-select-item-space-padding-right);
           --jh-list-item-space-padding-left: var(--jh-select-item-space-padding-left);
-          --jh-list-item-color-text: var(--jh-select-item-color-text);
-          --jh-list-item-color-background: var(--jh-select-item-color-background);
+          --jh-list-item-color-text-primary-enabled: var(--jh-select-item-color-text);
+          --jh-list-item-color-background-enabled: var(
+            --jh-select-item-color-background-enabled,
+            var(--jh-select-item-color-background)
+          );
           --jh-list-item-color-background-focus: var(--jh-select-item-color-background-focus);
           --jh-list-item-color-focus: var(--jh-select-item-color-focus);
           --jh-list-item-color-background-hover: var(--jh-select-item-color-background-hover);
           --jh-list-item-color-background-active: var(--jh-select-item-color-background-active);
           --jh-list-item-color-background-selected: var(--jh-select-item-color-background-selected);
           --jh-list-item-color-border-selected: var(--jh-select-item-color-border-selected);
-          --jh-select-item-space-padding-left-indent: var(--jh-dimension-200);
           display: block;
           position: relative;
           width: 100%;
         }
+        .input-wrapper {
+          anchor-name: --jh-select-anchor;
+        }
         .menu-container {
-          max-width: var(--jh-select-menu-size-max-width, none);
           min-width: var(--jh-select-menu-size-min-width, none);
-          box-sizing: border-box;
+          max-width: var(--jh-select-menu-size-max-width, none);
+          /* reset default popover styles */
+          inset: auto;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          color: inherit;
           overflow: visible;
-          position: absolute;
-          display: none;
-          width: 100%;
+          position-anchor: --jh-select-anchor;
+          position-try-fallbacks: flip-block;
+          /* the plural form is deprecated, but the singular is not working in Firefox yet */
+          position-visibility: anchors-visible;
+          box-sizing: border-box;
+          width: anchor-size(width);
+          left: anchor(left);
+          top: anchor(bottom);
+          margin-top: var(--jh-dimension-100);
         }
-        .menu-container.show {
-          display: block;
+        :host([menu-position="top"]) .menu-container {
+          top: auto;
+          bottom: anchor(top);
+          margin-top: 0;
+          margin-bottom: var(--jh-dimension-100);
         }
-        input::selection {
+        :host([flip-disabled]) .menu-container {
+          position-try-fallbacks: none;
+        } 
+        :host(:not([searchable])) input::selection {
           background-color: transparent;
         }
         jh-menu {
@@ -174,6 +209,9 @@ export class JhSelect extends JhInput {
             --jh-list-item-color-background-focus,
             var(--jh-color-container-primary-hover)
           );
+        }
+        /* Ring only during arrow-key navigation, not passive filter/type-ahead highlight */
+        jh-list-item.is-active.is-keyboard {
           outline-color: var(--jh-list-item-color-focus, var(--jh-border-focus-color));
           outline-style: var(--jh-border-focus-style);
           outline-width: var(--jh-border-focus-width);
@@ -185,50 +223,106 @@ export class JhSelect extends JhInput {
             var(--jh-color-container-primary-selected)
           );
         }
+        jh-list-item jh-icon-plus {
+          --jh-icon-color-fill: var(--jh-select-item-icon-color-fill);
+        }
+        .no-results {
+          color: var(--jh-select-no-results-color-text, var(--jh-color-content-secondary-enabled));
+        }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
       `,
     ];
   }
 
   static get properties() {
     return {
-      /** Sets the position of the dropdown menu relative to the input field. The menu automatically flips when there is insufficient space unless `flip-disabled` is set. */
+      allowCustom: { type: Boolean, attribute: 'allow-custom' },
       menuPosition: { type: String, reflect: true, attribute: 'menu-position' },
-      /** Sets the list of options to display in the dropdown menu. Accepts an array of flat options or grouped options. See documentation for the expected data format. */
       options: { type: Array, attribute: false },
-      /** Prevents the dropdown menu from automatically flipping its position when there is insufficient viewport space. */
-      flipDisabled: { type: Boolean, attribute: 'flip-disabled' },
+      flipDisabled: { type: Boolean, reflect: true, attribute: 'flip-disabled' },
+      searchable: { type: Boolean, reflect: true },
+      noResultsText: { type: String, attribute: 'no-results-text' }
     };
   }
 
   constructor() {
     super();
-    /** @type {string} */
+    /**
+     * Sets the position of the dropdown menu relative to the input field. The menu automatically flips when there is insufficient space unless `flip-disabled` is set.
+     * @attr menu-position
+     * @type {'bottom' | 'top'}
+     */
     this.menuPosition = 'bottom';
-    /** @type {Array} */
+    /**
+     * Sets the list of options to display in the dropdown menu. Accepts an array of flat options or grouped options. See documentation for the expected data format.
+     * @type {Array}
+     */
     this.options = [];
-    /** @type {boolean} */
+    /**
+     * Prevents the dropdown menu from automatically flipping its position when there is insufficient viewport space.
+     * @attr flip-disabled
+     * @type {boolean}
+     */
     this.flipDisabled = false;
-    this.addEventListener('keydown', this.#handleKeydown);
+    /** Allows users to type in the input field to filter the list of options. 
+     * @type {boolean}
+    */
+    this.searchable = false;
+    /** Allows users to enter custom values not present in the list of options. Only applies when `searchable` is set.
+     * @type {boolean}
+     * @attr allow-custom
+    */
+    this.allowCustom = false;
+    /** 
+     * Sets the message shown in the menu when a search returns no matching options. Only applies when `searchable` is set. 
+     * @type {string}
+     * @attr no-results-text
+     */
+    this.noResultsText = 'No results found.';
     this.#boundDocumentClick = this.#handleDocumentClick.bind(this);
-    this.#boundDocumentScroll = this.#handleDocumentScroll.bind(this);
+    this.#boundWindowBlur = this.#handleCloseSelect.bind(this);
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+    this.addEventListener('keydown', this.#handleKeydown);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('keydown', this.#handleKeydown);
     document.removeEventListener('click', this.#boundDocumentClick, true);
-    document.removeEventListener('scroll', this.#boundDocumentScroll, true);
+    window.removeEventListener('blur', this.#boundWindowBlur);
     clearTimeout(this.#timer);
+    clearTimeout(this.#announceTimer);
+    if (this.#open) { this.#handleCloseSelect(); };
   }
 
+  /**
+   * @protected
+   * @param {import('lit').PropertyValues} changedProperties
+   */
   willUpdate(changedProperties) {
     if (changedProperties.has('options')) {
+      if (this.#open && !this.options?.length) {
+         this.#handleCloseSelect();
+      }
       if (!this.options) {
         this.#allOptions = [];
         this.#flatOptions = [];
         return;
       }
-      this.#allOptions = this.options.flatMap((item) => {
+      const built = this.options.flatMap((item) => {
         if (item.groupValues) {
           return item.groupValues.map((subItem) => ({
             label: subItem.label != null ? subItem.label : String(subItem.value),
@@ -241,8 +335,16 @@ export class JhSelect extends JhInput {
           ...item,
         };
       });
+      // Re-append session customs so they survive author-driven options updates
+      this.#allOptions = [
+        ...built,
+        ...this.#customOptions.filter(
+          (c) => !built.some((o) => String(o.value) === String(c.value)),
+        ),
+      ];
       this.#flatOptions = this.#allOptions;
       this.#activeIndex = null;
+      this.#searchTerm = null;
 
       // If no value is set yet, use the selected flag as the initial default
       if (this.value == null) {
@@ -257,7 +359,7 @@ export class JhSelect extends JhInput {
       }
     }
 
-    // Handle external value changes (e.g. .value = 'x' or value="x" attribute)
+    // Handle external value changes
     if (changedProperties.has('value') && !changedProperties.has('options')) {
       this.#syncDisplayValue();
     }
@@ -268,22 +370,39 @@ export class JhSelect extends JhInput {
       this.#displayValue = null;
       return;
     }
-    const match = this.#flatOptions.find(
+    const match = this.#allOptions.find(
       (opt) => String(opt.value) === String(this.value)
     );
-    this.#displayValue = match ? (match.label ?? String(match.value)) : null;
+    if (match) {
+      this.#displayValue = match.label ?? String(match.value);
+    } else if (this.allowCustom) {
+      this.#displayValue = String(this.value);
+    } else {
+      this.#displayValue = null;
+    }
   }
 
-  #getIndexFromId(elementId) {
-    const parts = elementId?.split('-');
-    const index = Number(parts?.[parts.length - 1]);
-    return Number.isNaN(index) ? null : index;
+  // Stable per-option id derived from the option value so aria-activedescendant
+  // changes when the first filtered result changes. encodeURIComponent keeps the
+  // value a single valid IDREF (no spaces/special characters).
+  #optionId(option) {
+    return `jh-select-option-${this.uniqueId}-${encodeURIComponent(String(option.value))}`;
+  }
+
+  // Debounced polite announcement so fast typing doesn't flood the screen reader.
+  #announce(message) {
+    clearTimeout(this.#announceTimer);
+    this.#announceTimer = setTimeout(() => {
+      this.#liveMessage = message;
+      this.requestUpdate();
+    }, 200);
   }
 
   async #scrollToActiveItem() {
     await this.updateComplete;
-    const el = this.shadowRoot.getElementById(
-      `jh-select-option-${this.uniqueId}-${this.#activeIndex}`);
+    if (this.#activeIndex === null) return;
+    const active = this.#flatOptions[this.#activeIndex];
+    const el = active && this.shadowRoot.getElementById(this.#optionId(active));
     if (!el) return;
 
     const menu = this.shadowRoot.querySelector('jh-menu');
@@ -311,32 +430,24 @@ export class JhSelect extends JhInput {
       this.#handleCloseSelect();
     }
   }
-  #handleDocumentScroll(e) {
-    if (!e.composedPath().includes(this)) {
-      this.#handleCloseSelect();
-    }
-  }
 
   async #handleOpenSelect({ keyboard = false } = {}) {
-    if (this.disabled || this.readonly || !this.#flatOptions.length) return;
-    if (!this.#inputWrapper || !this.#menuContainer) return;
-
-    // Render the menu first so it's laid out (display: none can't be measured),
-    // then measure/position it before the browser paints to avoid a flash.
+    const hasOptions = this.searchable ? this.#allOptions.length : this.#flatOptions.length;
+    if (this.disabled || this.readonly || !hasOptions) return;
+    if (!this.#menuContainer) return;
     this.#open = true;
     this.requestUpdate();
     await this.updateComplete;
     // Return if a user triggers a "close" while awaiting the render.
     if (!this.#open) return;
-    this.#flipMenu();
+    this.#menuContainer.togglePopover(true);
 
     document.addEventListener('click', this.#boundDocumentClick, true);
-    // Delay adding scroll listener so the menu's own layout change doesn't trigger it
-    requestAnimationFrame(() => {
-      document.addEventListener('scroll', this.#boundDocumentScroll, true);
-    });
+    // document click can't see clicks outside the window (e.g. parent page of an iframe)
+    window.addEventListener('blur', this.#boundWindowBlur);
     // Only set active item on keyboard open to avoid showing focus ring on mouse open
     if (keyboard && this.#activeIndex === null) {
+      this.#keyboardNav = true;
       const selectedIdx = this.#flatOptions.findIndex(
         (opt) => String(opt.value) === String(this.value));
       this.#setActiveItem(selectedIdx !== -1 ? selectedIdx : 0);
@@ -345,14 +456,19 @@ export class JhSelect extends JhInput {
   #handleCloseSelect() {
     this.#open = false;
     this.#buffer = '';
+    this.#keyboardNav = false;
+    // Revert the field to the selected value and restore the full option list
+    this.#searchTerm = null;
+    this.#applyFilter('');
     clearTimeout(this.#timer);
     if (this.#menuContainer) {
-      this.#menuContainer.style.top = '';
-      this.#menuContainer.style.bottom = '';
+      this.#menuContainer.togglePopover(false);
     }
     document.removeEventListener('click', this.#boundDocumentClick, true);
-    document.removeEventListener('scroll', this.#boundDocumentScroll, true);
+    window.removeEventListener('blur', this.#boundWindowBlur);
     this.#activeIndex = null;
+    clearTimeout(this.#announceTimer);
+    this.#liveMessage = '';
     this.requestUpdate();
   }
 
@@ -389,9 +505,16 @@ export class JhSelect extends JhInput {
       if (!this.#open) {
         this.#handleOpenSelect({ keyboard: true });
       } else {
-        const selectedIdx = this.#flatOptions.findIndex(
-          (opt) => String(opt.value) === String(this.value));
-        this.#setActiveItem((this.#activeIndex ?? selectedIdx) + 1);
+        // First arrow after a passive (search/type-ahead) highlight engages the current item, not the next
+        const wasPassive = !this.#keyboardNav && this.#activeIndex !== null;
+        this.#keyboardNav = true;
+        if (wasPassive) {
+          this.#setActiveItem(this.#activeIndex);
+        } else {
+          const selectedIdx = this.#flatOptions.findIndex(
+            (opt) => String(opt.value) === String(this.value));
+          this.#setActiveItem((this.#activeIndex ?? selectedIdx) + 1);
+        }
       }
       return;
 
@@ -400,28 +523,53 @@ export class JhSelect extends JhInput {
         if (!this.#open) {
           this.#handleOpenSelect({ keyboard: true });
         } else {
-          const selectedIdx = this.#flatOptions.findIndex(
-            (opt) => String(opt.value) === String(this.value));
-          this.#setActiveItem(
-            (this.#activeIndex ?? (selectedIdx !== -1 ? selectedIdx : this.#flatOptions.length)) - 1);
+          // First arrow after a passive (search/type-ahead) highlight engages the current item, not the previous
+          const wasPassive = !this.#keyboardNav && this.#activeIndex !== null;
+          this.#keyboardNav = true;
+          if (wasPassive) {
+            this.#setActiveItem(this.#activeIndex);
+          } else {
+            const selectedIdx = this.#flatOptions.findIndex(
+              (opt) => String(opt.value) === String(this.value));
+            this.#setActiveItem(
+              (this.#activeIndex ?? (selectedIdx !== -1 ? selectedIdx : this.#flatOptions.length)) - 1);
+          }
         }
         return;
 
       case 'Enter':
-      case ' ':
         e.preventDefault();
         if (!this.#open) {
-          this.#handleOpenSelect({ keyboard: true }); 
-      } else if (this.#activeIndex !== null) {
+          this.#handleOpenSelect({ keyboard: true });
+        } else if (this.#activeIndex !== null) {
           this.#handleSelection(this.#activeIndex);
           this.#handleCloseSelect();
-      } else {
-        this.#handleCloseSelect();
-      }
+        } else {
+          this.#handleCloseSelect();
+        }
+        return;
+
+      case ' ':
+        // In searchable mode Space is a search character, not a selection key
+        if (this.searchable) return;
+        e.preventDefault();
+        if (!this.#open) {
+          this.#handleOpenSelect({ keyboard: true });
+        } else if (this.#activeIndex !== null) {
+          this.#handleSelection(this.#activeIndex);
+          this.#handleCloseSelect();
+        } else {
+          this.#handleCloseSelect();
+        }
         return;
 
       case 'Escape':
-        this.#handleCloseSelect();
+        if(this.#open) {
+          // avoid conflicts with other Escape key handlers.
+          e.preventDefault();
+          e.stopPropagation();
+          this.#handleCloseSelect();
+        }
         return;
 
       case 'Tab':
@@ -429,13 +577,14 @@ export class JhSelect extends JhInput {
         return;
 
       default:
-        this.#handleTypeAhead(e);
+        if (!this.searchable) this.#handleTypeAhead(e);
     }
   }
 
   #handleTypeAhead(e) {
     if (e.key.length !== 1) return;
     e.preventDefault();
+    this.#keyboardNav = false;
     clearTimeout(this.#timer);
     this.#buffer += e.key;
 
@@ -457,8 +606,8 @@ export class JhSelect extends JhInput {
     const item = e.target.closest('jh-list-item');
     if (!item || item.disabled) return;
 
-    const index = this.#getIndexFromId(item.id);
-    if (index === null) return;
+    const index = this.#flatOptions.findIndex((o) => this.#optionId(o) === item.id);
+    if (index === -1) return;
 
     this.#handleSelection(index);
     this.#handleCloseSelect();
@@ -472,6 +621,62 @@ export class JhSelect extends JhInput {
     }
   }
 
+  #handleInputFocus(e) {
+    if (!this.searchable) return;
+    // Select all so the first keystroke replaces the current value
+    e.target.select();
+  }
+
+  #handleInputClick(e) {
+    if (!this.searchable) return;
+    // Prevent the wrapper click handler from toggling the menu closed
+    e.stopPropagation();
+    if (!this.#open) this.#handleOpenSelect();
+  }
+
+  #handleSearchInput(e) {
+    if (!this.searchable) return;
+    this.#searchTerm = e.target.value;
+    this.#applyFilter(this.#searchTerm);
+    // Highlight the first match so Enter can select it — surfaced, not committed
+    this.#activeIndex = null;
+    this.#keyboardNav = false;
+    if (!this.#open) {
+      this.#handleOpenSelect();
+    }
+    if (this.#flatOptions.length) {
+      this.#setActiveItem(0);
+    }
+    // Announce counts only while filtering; stay quiet when the field is cleared back to the full list
+    if (this.#searchTerm) {
+      // Count real matches only; the custom-add entry is advertised separately
+      const customAvailable = this.#flatOptions.some((o) => o.custom);
+      const count = this.#flatOptions.filter((o) => !o.custom).length;
+      let message;
+      if (count) {
+        message = `${count} result${count === 1 ? '' : 's'} available`;
+        if (customAvailable) {
+          message += `, or ${this.#useText.toLowerCase()} "${this.#searchTerm}"`;
+        }
+      } else if (customAvailable) {
+        message = `${this.#useText} "${this.#searchTerm}" to add a custom value`;
+      } else {
+        message = this.noResultsText;
+      }
+      this.#announce(message);
+    } else {
+      clearTimeout(this.#announceTimer);
+      this.#liveMessage = '';
+    }
+    this.requestUpdate();
+  }
+
+  #applyFilter(searchTerm) {
+    this.#flatOptions = searchTerm
+      ? JhFilter.filterList(this.#allOptions, searchTerm, this.allowCustom, 'label')
+      : this.#allOptions;
+  }
+
   #handleSelection(index) {
     const option = this.#flatOptions[index];
     if (!option || option.disabled) return;
@@ -483,104 +688,30 @@ export class JhSelect extends JhInput {
       this.requestUpdate();
       this.#scrollToActiveItem();
 
+      if (option.custom) {
+        this.#addCustomOption(option);
+        this.dispatchCustomEvent('jh-custom-add');
+      }
       //dispatch a jh-change event when the selected value changes.
       this.dispatchCustomEvent('jh-change');
     }
   }
 
-  //method to flip the menu if it is not fully visible on the viewport.
-  //the menu will only flip if it is fully visible in the opposite direction.
-  //if there is not enough space in either direction, the menu will stay in the original position.
-  #flipMenu() {
-    const currentPosition = this.menuPosition;
-
-    //check if current position is a valid position otherwise make it fail.
-    if (!['top', 'bottom'].includes(currentPosition)) return;
-
-    if (this.flipDisabled) {
-      this.#setMenuAnchor(currentPosition);
-      return;
-    }
-
-    //get an array of the available positions
-    const availablePositions = this.#getValidPositions();
-
-    //if only 1 position is available, set the menu anchor to that position, otherwise keep the current position.
-    const newPosition = availablePositions.length === 1 ? availablePositions[0] : currentPosition;
-    this.#setMenuAnchor(newPosition);
+  // Persist without the custom flag so the icon shows only on the add-time candidate
+  #addCustomOption(option) {
+    if (this.#customOptions.some((o) => String(o.value) === String(option.value))) return;
+    const entry = { value: option.value, label: option.label };
+    this.#customOptions = [...this.#customOptions, entry];
+    this.#allOptions = [...this.#allOptions, entry];
   }
 
-  #setMenuAnchor(position) {
-    const hostRect = this.getBoundingClientRect();
-    const inputRect = this.#inputWrapper.getBoundingClientRect();
-
-    // Convert viewport coordinates to host-relative coordinates
-    const inputTopRelative = inputRect.top - hostRect.top;
-    const inputBottomRelative = inputRect.bottom - hostRect.top;
-
-    this.#menuContainer.style.top = '';
-    this.#menuContainer.style.bottom = '';
-
-    if (position === 'bottom') {
-      // Menu opens right below the native input
-      this.#menuContainer.style.top = `${inputBottomRelative}px`;
-    } else if (position === 'top') {
-      // Menu opens right above the native input
-      // bottom is relative to the bottom of :host
-      const inputTopFromHostBottom = hostRect.height - inputTopRelative;
-      this.#menuContainer.style.bottom = `${inputTopFromHostBottom}px`;
-    }
-  }
-
-  //method to check if the menu is fully visible on the screen
-  #getValidPositions() {
-    const { menuHeight } = this.#getDimensions();
-
-    const { elemTop, elemBottom } = this.#getCoordinates();
-
-    const elemFromBottom = window.innerHeight - elemBottom;
-
-    //Returns false if menu with position top is out of the screen on the top
-    const topOutTop = elemTop - menuHeight > 0;
-
-    //Returns false if menu with position bottom is out of the screen on the bottom
-    const bottomOutBottom = elemFromBottom - menuHeight > 0;
-
-    //returns true if the condition is met.
-    const allPositions = {
-      top: topOutTop,
-      bottom: bottomOutBottom,
-    };
-
-    //add valid positions to an array and return it.
-    const validPositions = Object.entries(allPositions).reduce(
-      (positions, [key, value]) => (value ? [...positions, key] : positions),
-      [],
-    );
-    return validPositions;
-  }
-
-  //get the height of the menu
-  #getDimensions() {
-    return {
-      menuHeight: this.shadowRoot.querySelector('jh-menu').getBoundingClientRect().height
-    };
-  }
-
-  //get the coordinates of the top and bottom edge of the input without label/error text.
-  #getCoordinates() {
-    const inputRect = this.#inputWrapper.getBoundingClientRect();
-    return {
-      elemTop: inputRect.top,
-      elemBottom: inputRect.bottom,
-    };
-  }
-
+  /** @protected */
   renderLeftSlot() {
     return html` <slot name="jh-input-left" @slotchange=${this._handleSlotChange}>
       <slot name="jh-select-trigger-left"></slot>
     </slot>`;
   }
+  /** @protected */
   renderRightSlot() {
     return html` <slot name="jh-input-right" @slotchange=${this._handleSlotChange}>
       ${this.#open
@@ -589,6 +720,7 @@ export class JhSelect extends JhInput {
     </slot>`;
   }
 
+  /** @protected */
   renderInput() {
     const describedby =
       this.helperText || (this.errorText && this.invalid) ? this._getDescribedby() : undefined;
@@ -603,15 +735,16 @@ export class JhSelect extends JhInput {
           <input
             role="combobox"
             type="text"
-            readonly
+            ?readonly=${this.readonly || !this.searchable}
             autocomplete="off"
             aria-haspopup="listbox"
+            aria-autocomplete=${ifDefined(this.searchable ? 'list' : undefined)}
             aria-controls="jh-select-listbox-${this.uniqueId}"
             id="jh-input-${this.uniqueId}"
             aria-expanded=${this.#open ? 'true' : 'false'}
             aria-activedescendant=${ifDefined(
-              this.#activeIndex !== null
-                ? `jh-select-option-${this.uniqueId}-${this.#activeIndex}`
+              this.#activeIndex !== null && this.#flatOptions[this.#activeIndex]
+                ? this.#optionId(this.#flatOptions[this.#activeIndex])
                 : undefined,
             )}
             aria-describedby=${ifDefined(describedby)}
@@ -619,48 +752,73 @@ export class JhSelect extends JhInput {
             aria-label=${ifDefined(this.accessibleLabel)}
             ?disabled=${this.disabled}
             ?required=${this.required}
-            .value=${this.#displayValue ?? ''} />
+            @focus=${this.#handleInputFocus}
+            @click=${this.#handleInputClick}
+            @input=${this.#handleSearchInput}
+            .value=${this.searchable && this.#searchTerm !== null
+              ? this.#searchTerm
+              : this.#displayValue ?? ''} />
           ${clearButton} ${rightSlot}
         </div>
       </div>
     `;
   }
 
-  renderData(options) {
-    if (!options) return null;
-    let flatIndex = 0;
-
-    return options.map((option) => {
-      if (option.groupValues) {
-        const groupItems = option.groupValues.map((groupOption) => {
-          const idx = flatIndex++;
-          return html`<jh-list-item
-            role="option"
-            tabindex="-1"
-            ?disabled=${groupOption.disabled}
-            ?selected=${String(this.value) === String(groupOption.value)}
-            aria-selected=${String(this.value) === String(groupOption.value)}
-            id="jh-select-option-${this.uniqueId}-${idx}"
-            class="${this.#activeIndex === idx ? 'is-active' : ''}"
-            primary-text=${groupOption.label != null
-              ? groupOption.label
-              : String(groupOption.value)}></jh-list-item>`;
-        });
-        return html`<jh-list-group label=${option.groupLabel}>${groupItems}</jh-list-group>`;
-      }
-      const idx = flatIndex++;
-      return html`<jh-list-item
-        role="option"
-        tabindex="-1"
-        ?disabled=${option.disabled}
-        ?selected=${String(this.value) === String(option.value)}
-        aria-selected=${String(this.value) === String(option.value)}
-        id="jh-select-option-${this.uniqueId}-${idx}"
-        class="${this.#activeIndex === idx ? 'is-active' : ''}"
-        primary-text=${option.label != null ? option.label : String(option.value)}></jh-list-item>`;
-    });
+  /**
+   * @protected
+   * @param {Array} options
+   */
+  #renderOption(option, idx) {
+    const primaryText = option.custom
+      ? `${this.#useText} "${option.label}"`
+      : option.label != null
+        ? option.label
+        : String(option.value);
+    return html`<jh-list-item
+      role="option"
+      tabindex="-1"
+      ?disabled=${option.disabled}
+      ?selected=${String(this.value) === String(option.value)}
+      aria-selected=${String(this.value) === String(option.value)}
+      id=${this.#optionId(option)}
+      class="${this.#activeIndex === idx ? (this.#keyboardNav ? 'is-active is-keyboard' : 'is-active') : ''}"
+      primary-text=${primaryText}
+      >${option.custom
+        ? html`<jh-icon-plus slot="jh-list-item-left" size="medium"></jh-icon-plus>`
+        : null}</jh-list-item>`;
   }
 
+  #renderNoResults() {
+    // Visual-only; the persistent live region handles the announcement.
+    return html`<jh-list-item class="no-results" aria-hidden="true">${this.noResultsText}</jh-list-item>`;
+  }
+
+  renderData(options) {
+    if (!options || !options.length) {
+      return this.searchable ? this.#renderNoResults() : null;
+    }
+
+    const content = [];
+    let index = 0;
+    while (index < options.length) {
+      const option = options[index];
+      if (option.groupLabel) {
+        const { groupLabel } = option;
+        const groupItems = [];
+        while (index < options.length && options[index].groupLabel === groupLabel) {
+          groupItems.push(this.#renderOption(options[index], index));
+          index += 1;
+        }
+        content.push(html`<jh-list-group label=${groupLabel}>${groupItems}</jh-list-group>`);
+      } else {
+        content.push(this.#renderOption(option, index));
+        index += 1;
+      }
+    }
+    return content;
+  }
+
+  /** @protected */
   render() {
     const label = this.renderLabel();
     const input = this.renderInput();
@@ -668,16 +826,15 @@ export class JhSelect extends JhInput {
 
     return html`
       ${label} ${input} ${footer}
-      ${this.options && this.options.length
-        ? html` <div class="menu-container ${this.#open ? 'show' : ''}">
-            <jh-menu
-              role="listbox"
-              id="jh-select-listbox-${this.uniqueId}"
-              @click=${this.#handleMenuClick}>
-              ${this.renderData(this.options)}
-            </jh-menu>
-          </div>`
-        : null}
+      <div class="sr-only" role="status" aria-live="polite">${this.#liveMessage}</div>
+      <div popover="manual" class="menu-container">
+        <jh-menu
+          role="listbox"
+          id="jh-select-listbox-${this.uniqueId}"
+          @click=${this.#handleMenuClick}>
+          ${this.renderData(this.#flatOptions)}
+        </jh-menu>
+      </div>
     `;
   }
 }

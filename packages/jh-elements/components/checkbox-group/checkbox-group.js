@@ -4,10 +4,14 @@
 
 import { css, html } from 'lit';
 import { JhElement } from '../element/element.js';
+import { ValidationController } from '../../controllers/validationController.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
 /**
- *
+ * Checkbox groups contain sets of checkboxes where several options can be selected.
+ * 
+ * [Checkbox Group Storybook Documentation](https://main--68f8e6a25b256d0ef89b13e6.chromatic.com/?path=/docs/components-checkbox-group--docs)
+ * 
  * @cssprop --jh-checkbox-group-label-color-text - The label text color. Defaults to `--jh-color-content-primary-enabled`.
  * @cssprop --jh-checkbox-group-opacity-disabled - The opacity of the checkbox group when disabled. Defaults to `--jh-opacity-disabled`.
  * @cssprop --jh-checkbox-group-required-color-text - The required indicator color.
@@ -26,7 +30,11 @@ import { ifDefined } from 'lit/directives/if-defined.js';
  * @customElement jh-checkbox-group
  */
 export class JhCheckboxGroup extends JhElement {
+  static get formAssociated() {
+    return true;
+  }
   #previousSelectedValue = [];
+  #validation = new ValidationController(this, { isGroupControl: true });
 
 
   static get styles() {
@@ -140,50 +148,49 @@ export class JhCheckboxGroup extends JhElement {
   }
   static get properties() {
     return {
-      /** Sets an `aria-label` to assist screen reader users when no visible label is present. */
       accessibleLabel: {
         type: String,
         attribute: 'accessible-label',
       },
-      /** Disables the checkbox group and prevents all user interactions. May cause the group to be ignored by assistive technologies (AT). */
       disabled: {
         type: Boolean,
         reflect: true,
       },
-      /** Text to be displayed when checkbox group has failed validation and `invalid` is true. */
       errorText: {
         type: String,
         attribute: 'error-text',
       },
-      /**
-       * Provides additional context or guidance for using the checkbox group. For `helper-text` to be displayed, the `label` property must also be set.
-       */
       helperText: {
+        type: String,
         attribute: 'helper-text',
       },
-      /** Sets an `aria-invalid` on the checkbox group to indicate the value supplied was invalid and displays `error-text` when set. */
       invalid: {
         type: Boolean,
         reflect: true,
       },
-      /**
-       * Describes the type of data to be collected.
-       */
       label: {
         type: String,
       },
-      /** Indicates a value is required. */
+      minRequired: {
+        type: Number,
+        attribute: 'min-required',
+      },
+      maxRequired: {
+        type: Number,
+        attribute: 'max-required',
+      },
       required: {
         type: Boolean,
         reflect: true,
       },
-      /** Determines the orientation of the checkbox group. */
+      novalidate: {
+        type: Boolean,
+        reflect: true,
+      },
       orientation: {
         type: String,
         reflect: true,
       },
-      /** 
-       * Adds a visual indicator next to the label. Indicates that a value is optional (by default) or required if the `required` property is also set. For the indicator to be displayed, the `label` property must also be set. */
       showIndicator: {
         type: Boolean,
         reflect: true,
@@ -193,33 +200,87 @@ export class JhCheckboxGroup extends JhElement {
   }
   constructor() {
     super();
-    /** @type {boolean} */
+    /**
+     * Disables the checkbox group and prevents all user interactions. May cause the group to be ignored by assistive technologies (AT).
+     * @type {boolean}
+     */
     this.disabled = false;
-    /** @type {?string} */
+    /**
+     * Sets an `aria-label` to assist screen reader users when no visible label is present.
+     * @attr accessible-label
+     * @type {string | null}
+     */
     this.accessibleLabel = null;
-    /** @type {?string} */
+    /**
+     * Text to be displayed when checkbox group has failed validation and `invalid` is true.
+     * @attr error-text
+     * @type {string | null}
+     */
     this.errorText = null;
-    /** @type {?string} */
+    /**
+     * Provides additional context or guidance for using the checkbox group. For `helper-text` to be displayed, the `label` property must also be set.
+     * @attr helper-text
+     * @type {string | null}
+     */
     this.helperText = null;
-    /** @type {?boolean} */
+    /**
+     * Sets an `aria-invalid` on the checkbox group to indicate the value supplied was invalid and displays `error-text` when set.
+     * @type {boolean}
+     */
     this.invalid = false;
-    /** @type {?string} */
+    /**
+     * Describes the type of data to be collected.
+     * @type {string | null}
+     */
     this.label = null;
-    /** @type {?boolean} */
+    /**
+     * Specifies the minimum number of child checkboxes that must be checked.
+     * @attr min-required
+     * @type {number | null}
+     */
+    this.minRequired = 0;
+    /**
+     * Specifies the maximum number of child checkboxes that can be checked.
+     * @attr max-required
+     * @type {number | null}
+     */
+    this.maxRequired = null;
+    /**
+     * Indicates a value is required.
+     * @type {boolean}
+     */
     this.required = false;
-    /** @type {'vertical'|'horizontal'} */
+    /**
+     * Opts the checkbox group out of the design system's built-in validation. Set this when providing your own validation; you are then responsible for setting `invalid`.
+     * @attr novalidate
+     * @type {boolean}
+     */
+    this.novalidate = false;
+    /**
+     * Determines the orientation of the checkbox group.
+     * @type { 'vertical' | 'horizontal' }
+     */
     this.orientation = 'vertical';
-    /** @type {?boolean} */
+    /**
+     * Adds a visual indicator next to the label. Indicates that a value is optional (by default) or required if the `required` property is also set. For the indicator to be displayed, the `label` property must also be set.
+     * @attr show-indicator
+     * @type {boolean}
+     */
     this.showIndicator = false;
     this.addEventListener('jh-change', this.#handleChange);
   }
 
+  /** @protected */
   firstUpdated() {
     const slot = this.renderRoot?.querySelector('slot');
     this.#syncDisabledToChildren();
     this.#getPreviousValues();
   }
 
+  /**
+   * @protected
+   * @param {import('lit').PropertyValues} changedProperties
+   */
   updated(changedProperties) {
     if (changedProperties.has('disabled')) {
       this.#syncDisabledToChildren();
@@ -229,6 +290,27 @@ export class JhCheckboxGroup extends JhElement {
   #handleSlotChange() {
     this.#syncDisabledToChildren();
     this.#getPreviousValues();
+  }
+
+  /**
+   * Returns the checkbox group's parent form element.
+   * @type {HTMLFormElement | null}
+   */
+  get form() {
+    return this.internals.form;
+  }
+
+  /** @type {ValidityState} */
+  get validity() {
+    return this.#validation.validity;
+  }
+
+  checkValidity() {
+    return this.#validation.checkValidity();
+  }
+
+  formResetCallback() {
+    this.#validation.reset();
   }
 
   #syncDisabledToChildren() {
@@ -277,6 +359,7 @@ export class JhCheckboxGroup extends JhElement {
     return { previousSelectedValue, selectedValues };
   }
 
+  /** @protected */
   render() {
     let indicator;
     let helperText;

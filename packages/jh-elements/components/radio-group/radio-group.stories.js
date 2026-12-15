@@ -32,6 +32,7 @@ const disableControls = {
   orientation: { control: { disable: true } },
   invalid: { control: { disable: true } },
   required: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   'show-indicator': { control: { disable: true } },
 };
 
@@ -68,6 +69,9 @@ export default {
       control: 'boolean',
     },
     required: {
+      control: 'boolean',
+    },
+    novalidate: {
       control: 'boolean',
     },
     'show-indicator': {
@@ -171,6 +175,7 @@ export const Playground = {
       label=${ifDefined(args.label && args.label !== '' ? args.label : null)}
       helper-text=${args['helper-text']}
       ?required=${args.required}
+      ?novalidate=${args.novalidate}
       ?show-indicator=${args['show-indicator']}
       orientation=${args.orientation}
       accessible-label=${args['accessible-label']}
@@ -194,6 +199,7 @@ Playground.args = {
   label: 'Label',
   'helper-text': 'Helper text',
   required: true,
+  novalidate: false,
   'show-indicator': true,
   orientation: 'horizontal',
   'accessible-label': '',

@@ -28,6 +28,7 @@ const disableControls = {
   maxlength: { control: { disable: true } },
   minlength: { control: { disable: true } },
   name: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
   'no-resize': { control: { disable: true } },
   readonly: { control: { disable: true } },
   required: { control: { disable: true } },
@@ -105,6 +106,9 @@ export default {
     'helper-text': {
       control: 'text',
     },
+    'horizontal-align': {
+      table: { disable: true },
+    },
     inputmode: {
       control: 'text',
     },
@@ -172,6 +176,21 @@ export default {
     'jh-input:clear-button-click': {
       table: { disable: true },
     },
+    'prefix': {
+      table: { disable: true },
+    },
+    'suffix': {
+      table: { disable: true },
+    },
+    '--jh-input-prefix-color-text': {
+      table: { disable: true },
+    },
+    '--jh-input-suffix-color-text': {
+      table: { disable: true },
+    },
+  },
+  parameters: {
+    styles: storyStyles,
   },
 };
 
@@ -216,6 +235,7 @@ export const Playground = {
   maxlength=${ifDefined(args.maxlength ? args.maxlength : null)}
   minlength=${ifDefined(args.minlength ? args.minlength : null)}
   name=${ifDefined(args.name || args.name === '' ? null : args.name)}
+  ?novalidate=${args.novalidate}
   ?readonly=${args.readonly}
   ?required=${args.required}
   ?show-char-count=${args['show-char-count']}
@@ -249,6 +269,7 @@ Playground.args = {
   inputmode: null,
   name: null,
   value: null,
+  novalidate: false,
 };
 
 Playground.parameters = {

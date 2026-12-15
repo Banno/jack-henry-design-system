@@ -6,6 +6,10 @@ import { css, html } from 'lit';
 import { JhElement } from '../element/element.js';
 
 /**
+ * Radio buttons, typically presented in radio groups, allow users to select only one option amongst a group of options.
+ * 
+ * [Radio Storybook Documentation](https://main--68f8e6a25b256d0ef89b13e6.chromatic.com/?path=/docs/components-radio--docs)
+ * 
  * @cssprop --jh-radio-opacity-disabled - The radio opacity when disabled. Defaults to `--jh-opacity-disabled`.
  * @cssprop --jh-radio-input-border-radius - The radio and status mark border-radius.
  * Defaults to `--jh-border-radius-circle`.
@@ -35,7 +39,7 @@ import { JhElement } from '../element/element.js';
  * Defaults to `--jh-color-container-primary-enabled`.
  * @cssprop --jh-radio-input-color-border-selected-enabled - The radio border-color when selected.
  * Defaults to `--jh-border-control-color`.
- * @cssprop --jh-radio-status-color-background-selected-enabled- The status mark color when selected.
+ * @cssprop --jh-radio-status-color-background-selected-enabled - The status mark color when selected.
  * Defaults to `--jh-color-content-brand-enabled`.
  * @cssprop --jh-radio-input-color-background-selected-focus - The radio background-color when selected and focused. Defaults to `--jh-color-container-primary-enabled`.
  * @cssprop --jh-radio-input-color-border-selected-focus - The radio border-color when selected and focused.
@@ -81,9 +85,9 @@ export class JhRadio extends JhElement {
       }
       .radio {
         border-color: var(
-            --jh-radio-input-color-border-unselected-enabled,
-            var(--jh-border-control-color)
-          );
+          --jh-radio-input-color-border-unselected-enabled,
+          var(--jh-border-control-color)
+        );
         border-style: var(--jh-border-control-style);
         border-width: var(--jh-border-control-width);
         background-color: var(
@@ -274,39 +278,29 @@ export class JhRadio extends JhElement {
         outline: none;
       }
     `;
-}
+  }
 
   static get properties() {
     return {
-      /** Sets an `aria-label` to assist screen reader users when no visible label is present. */
       accessibleLabel: {
         type: String,
         attribute: 'accessible-label',
       },
-      /** Sets the selected or 'checked' state on the radio. */
       checked: {
         type: Boolean,
         reflect: true,
       },
-      /** Disables the radio and prevents all user interactions. May cause radio to be ignored by assistive technologies(AT). */
       disabled: {
         type: Boolean,
         reflect: true,
       },
-      /**
-       * Provides additional context or guidance for using the radio. For `helper-text` to be displayed, the `label` property must also be set.
-       */
       helperText: {
         type: String,
         attribute: 'helper-text',
       },
-      /**
-       * Sets the value of the data to be collected when selected.
-       */
       label: {
         type: String,
       },
-      /** Sets the value of the radio. */
       value: {
         type: String,
       },
@@ -316,17 +310,37 @@ export class JhRadio extends JhElement {
   constructor() {
     super();
     this.internals.role = 'radio';
-    /** @type {?string} */
+    /**
+     * Sets an `aria-label` to assist screen reader users when no visible label is present.
+     * @attr accessible-label
+     * @type {string | null}
+     */
     this.accessibleLabel = null;
-    /** @type {?boolean} */
+    /**
+     * Sets the selected or 'checked' state on the radio.
+     * @type {boolean}
+     */
     this.checked = false;
-    /** @type {?boolean} */
+    /**
+     * Disables the radio and prevents all user interactions. May cause radio to be ignored by assistive technologies(AT).
+     * @type {boolean}
+     */
     this.disabled = false;
-    /** @type {?string} */
+    /**
+     * Provides additional context or guidance for using the radio. For `helper-text` to be displayed, the `label` property must also be set.
+     * @attr helper-text
+     * @type {string | null}
+     */
     this.helperText = null;
-    /** @type {?string} */
+    /**
+     * Sets the value of the data to be collected when selected.
+     * @type {string | null}
+     */
     this.label = null;
-    /** @type {?string} */
+    /**
+     * Sets the value of the radio.
+     * @type {string | null}
+     */
     this.value = null;
 
     this.addEventListener('click', this.#handleClick);
@@ -336,31 +350,29 @@ export class JhRadio extends JhElement {
   connectedCallback() {
     super.connectedCallback();
     this.setAttribute('tabindex', '0');
-    this.setAttribute('aria-checked', `${this.checked}`);
-    if (this.accessibleLabel) {
-      this.setAttribute('aria-label', `${this.accessibleLabel}`);
-    }
+    // aria-describedby issue remains and is documented.
     if (this.helperText) {
       this.setAttribute('aria-describedby', `radio-helper-text-${this.uniqueId}`);
     }
-
-    let observer = new MutationObserver(this.#updateArias.bind(this));
-    let options = {
-      attributes: true,
-    };
-    observer.observe(this, options);
   }
 
-  #updateArias(mutations) {
-    for (const mutation of mutations) {
-      if (mutation.attributeName === 'checked') {
-        this.setAttribute('aria-checked', `${this.checked}`);
-      }
-      if (mutation.attributeName === 'disabled') {
-        this.setAttribute('aria-disabled', `${this.disabled}`);
-      }
-      if (mutation.attributeName === 'accessible-label') {
-        this.setAttribute('aria-label', `${this.accessibleLabel}`);
+  /**
+   * @protected
+   * @param {import('lit').PropertyValues} changedProperties
+   */
+  updated(changedProperties) {
+    if (changedProperties.has('checked')) {
+      this.internals.ariaChecked = String(this.checked);
+    }
+    if (changedProperties.has('disabled')) {
+      this.internals.ariaDisabled = String(this.disabled);
+    }
+    // leaving as attribute for now so authors can see it in the DOM when they set it.
+    if (changedProperties.has('accessibleLabel')) {
+      if (this.accessibleLabel) {
+        this.setAttribute('aria-label', this.accessibleLabel);
+      } else {
+        this.removeAttribute('aria-label');
       }
     }
   }
@@ -370,15 +382,23 @@ export class JhRadio extends JhElement {
     if (this.checked) return;
 
     this.checked = true;
-    this.dispatchCustomEvent('jh-change', {state: { checked: this.checked }});
+    this.dispatchCustomEvent('jh-change', {
+      state: {
+        checked: this.checked,
+      },
+    });
   }
 
+  /** @param {KeyboardEvent} e */
   #handleKeydown(e) {
     if (e.code === 'Space') {
+      // prevent the browser's default Space-key page scroll
+      e.preventDefault();
       this.#handleClick();
     }
   }
 
+  /** @protected */
   render() {
     let helperText;
     let label;

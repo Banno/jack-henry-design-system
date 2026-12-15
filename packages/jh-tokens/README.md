@@ -13,7 +13,7 @@ Contains Forge Design System's core design tokens designed to be used with our [
 
 ### Typography utility classes
 
-`platforms/web/css/typography-utility.css` (and its `platforms/web/esm/typography-utility.js` equivalent) provides a `.forge-type-*` layer of typography utility classes, generated from the typography tokens in `tokens/alias/typography-classes.json`. Each class sets the `font` shorthand (family, size, line-height, weight) for a given text style, so you can apply consistent typography without referencing individual CSS custom properties. These values are the same for both themes, so the same file works regardless of theme.
+`platforms/web/css/typography-utility.css` (and its `platforms/web/esm/typography-utility.js` equivalent) provides a `.forge-type-*` layer of typography utility classes, generated from the typography tokens in `tokens/semantic/typography-classes.json`. Each class sets the `font` shorthand (family, size, line-height, weight) for a given text style, so you can apply consistent typography without referencing individual CSS custom properties. These values are the same for both themes, so the same file works regardless of theme.
 
 | Class | Size / Line-height | Weight |
 | --- | --- | --- |

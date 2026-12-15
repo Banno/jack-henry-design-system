@@ -1,0 +1,110 @@
+{/*
+SPDX-FileCopyrightText: 2026 Jack Henry
+
+SPDX-License-Identifier: Apache-2.0
+*/}
+
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Component Events" tags={['new']} />
+
+# Component Events
+
+In addition to standard DOM events (click, keydown, focus, etc.), many components dispatch their own jh- namespaced custom events to communicate state changes or user interactions. Everything extending JhElement routes these through a shared dispatcher, ensuring consistent behavior and payload structure.
+
+## Listening for Events
+
+Refer to each component's documentation for a list of the custom events it dispatches and any component-specific payload properties.
+
+Listen for custom events the same way you would for any DOM event. In Lit templates, favor declarative event listeners:
+
+```html
+<jh-input label="Amount" @jh-change=${this.#handleChange}></jh-input>
+```
+
+Or attach a listener directly:
+
+```javascript
+const input = document.querySelector('jh-input');
+input.addEventListener('jh-change', (e) => {
+  console.log(e.detail.state.value);
+});
+```
+
+### Event Behavior
+
+Unless noted otherwise in a component's documentation, custom events are dispatched with the following options:
+
+- `bubbles: true`: Events travel up the DOM tree, so a single listener on a parent container (such as a `<form>`) can handle events from many components.
+- `composed: true`: Events cross Shadow DOM boundaries and can be captured by listeners in the main document.
+- `cancelable: true`: Events can be canceled with `e.preventDefault()`.
+
+## Event Payload
+
+Every custom event includes an `event.detail` object organized into four standard categories. Components may add properties to these categories, and some events include additional categories.
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`form`</td>
+      <td>Identifies the component within a form: the component's `name` and the `name` of its associated `<form>`. Each property is `null` when it isn't set.</td>
+    </tr>
+    <tr>
+      <td>`state`</td>
+      <td>Describes the component's state at the time of the event, such as its `value`, `checked` state, or validity.</td>
+    </tr>
+    <tr>
+      <td>`reference`</td>
+      <td>Provides context about the event, such as the dispatching component (`originHost`), how the interaction happened (`dismissMethod`, `closeMethod`), or the constraints applied to the component (`maxlength`, `pattern`).</td>
+    </tr>
+    <tr>
+      <td>`meta`</td>
+      <td>Event metadata, such as the `timestamp` of when the event was dispatched.</td>
+    </tr>
+  </tbody>
+</table>
+
+```javascript
+{
+  form: {
+    formName,   // name of the associated form, or null
+    name,       // name of the component, or null
+  },
+  state: {
+    value,      // current value of the component, or null
+    // ...component-specific state
+  },
+  reference: {
+    originHost, // tag name of the component that dispatched the event
+    // ...component-specific reference data
+  },
+  meta: {
+    timestamp,  // time the event was dispatched, in milliseconds (Date.now())
+  },
+}
+```
+
+### Checking the Value
+
+`e.detail.state.value` contains the component's current value, including falsy values such as `0` and empty strings. It is `null` only when the component has no value or is undefined. When checking whether a value is present, compare against `null` rather than relying on truthiness:
+
+```javascript
+handleChange(e) {
+  let { value } = e.detail.state;
+
+  // avoid: `if (value)` skips valid values such as 0 and ''
+  if (value !== null) {
+    // ...
+  }
+}
+```
+
+## Dispatching Events from Custom Components
+
+If you're building a component that extends `JhElement`, use the `dispatchCustomEvent` method to dispatch events with the same behavior and standardized payload. See [Creating Custom Events](?path=/docs/guides-creating-components--docs#creating-custom-events) in the Creating Components guide.

@@ -12,11 +12,11 @@ import formatUtilityEsm from './formats/utility-esm-format.js';
 function getStyleDictionary(theme, platform) {
   return new StyleDictionary({
     source: [
-      `tokens/global/**/*.json`
+      `tokens/primitive/**/*.json`
       ],
     include: [
       `tokens/${theme}/**/*.json`,
-      `tokens/alias/**/*.json`
+      `tokens/semantic/**/*.json`
     ],
     hooks: {
       fileHeaders: { 

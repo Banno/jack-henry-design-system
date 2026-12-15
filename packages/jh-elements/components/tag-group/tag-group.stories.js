@@ -35,6 +35,11 @@ export default {
       options: ['start','end']
     }
   },
+  parameters: {
+    actions: {
+      disable: true
+    },
+  },
 };
 
 export const Overview = { render: (args) => html`
@@ -44,7 +49,7 @@ export const Overview = { render: (args) => html`
       <jh-tag label="label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
       <jh-tag label="label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
       <jh-tag label="label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
-      <jh-tag label="tags with a very long label will get truncated" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
+      <jh-tag label="Tag with a longer label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
       <jh-tag label="label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
       <jh-tag label="label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
       <jh-tag label="label" role="listitem" tooltip-label="dismiss tag"><jh-icon-tag slot="jh-tag-icon" size="x-small"></jh-icon-tag></jh-tag>
@@ -75,7 +80,7 @@ export const Playground = { render: (args) => html`
     <jh-tag label="longer label" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
     <jh-tag label="label" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
     <jh-tag label="label" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
-    <jh-tag label="tags with a very long label will get truncated" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
+    <jh-tag label="Tag with a longer label" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
     <jh-tag label="label" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
     <jh-tag label="label" dismissible role="listitem" tooltip-label="dismiss tag"></jh-tag>
   </jh-tag-group>

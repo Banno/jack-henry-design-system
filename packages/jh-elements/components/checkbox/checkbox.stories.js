@@ -20,11 +20,16 @@ const storyStyles = css`
 const disableControls = {
   label: { control: { disable: true } },
   'helper-text': { control: { disable: true } },
+  'error-text': { control: { disable: true } },
+  invalid: { control: { disable: true } },
   name: { control: { disable: true } },
   value: { control: { disable: true } },
   'accessible-label': { control: { disable: true } },
   checked: { control: { disable: true } },
   disabled: { control: { disable: true } },
+  required: { control: { disable: true } },
+  novalidate: { control: { disable: true } },
+  'show-indicator': { control: { disable: true } },
   indeterminate: { control: { disable: true } },
 };
 
@@ -72,11 +77,26 @@ export default {
     'helper-text': {
       control: 'text',
     },
+    invalid: {
+      control: 'boolean',
+    },
+    'error-text': {
+      control: 'text',
+    },
     name: {
       control: 'text',
     },
     value: {
       control: 'text',
+    },
+    required: {
+      control: 'boolean', 
+    },
+    novalidate: {
+      control: 'boolean',
+    },
+    'show-indicator': {
+      control: 'boolean',
     },
     'accessible-label': {
       control: 'text',
@@ -87,7 +107,7 @@ export default {
 
 export const Overview = {
   render: (args) => html`
-    <jh-checkbox label="Label" helper-text="Helper text"></jh-checkbox>
+    <jh-checkbox label="Label" helper-text="Helper text" show-indicator required></jh-checkbox>
     <jh-checkbox checked label="Label" helper-text="Helper text"></jh-checkbox>
     <jh-checkbox
       indeterminate
@@ -124,8 +144,13 @@ export const Playground = {
       <jh-checkbox
         label=${args.label}
         helper-text=${args['helper-text']}
+        ?invalid=${args.invalid}
+        error-text=${args['error-text']}
         name=${args.name}
         value=${args.value}
+        ?required=${args.required}
+        ?novalidate=${args.novalidate}
+        ?show-indicator=${args['show-indicator']}
         accessible-label=${args['accessible-label']}
         ?checked=${args.checked}
         ?disabled=${args.disabled}
@@ -140,7 +165,12 @@ Playground.args = {
   disabled: false,
   indeterminate: false,
   label: 'Label',
+  required: false,
+  novalidate: false,
+  'show-indicator': false,
   'helper-text': 'Helper text',
+  invalid: false,
+  'error-text': 'Error text',
   name: 'Test checkbox',
   value: 'Label',
   'accessible-label': 'Aria label',
@@ -181,11 +211,11 @@ Indeterminate.args = {
 };
 
 Indeterminate.argTypes = {
-  label: { control: { disable: true } },
-  'helper-text': { control: { disable: true } },
-  name: { control: { disable: true } },
-  value: { control: { disable: true } },
-  'accessible-label': { control: { disable: true } },
+  ...disableControls,
+  label: { control: { disable: false } },
+  checked: { control: { disable: false } },
+  indeterminate: { control: { disable: false } },
+  disabled: { control: { disable: false } },
 };
 
 Indeterminate.parameters = {
@@ -202,6 +232,11 @@ export const FormAssociated = {
           ?checked=${args.checked}
           ?disabled=${args.disabled}
           ?indeterminate=${args.indeterminate}
+          ?invalid=${args.invalid}
+          ?required=${args.required}
+          ?novalidate=${args.novalidate}
+          ?show-indicator=${args['show-indicator']}
+          error-text=${args['error-text']}
           value=${args.value}
           label=${args.label}
         ></jh-checkbox>
@@ -228,7 +263,12 @@ FormAssociated.args = {
   name: 'Demo checkbox name',
   value: 'Demo checkbox value',
   checked: false,
+  required: false,
+  novalidate: false,
+  'show-indicator': false,
+  'error-text': 'Error message',
   indeterminate: false,
+  invalid: false,
   label: 'Label',
   disabled: false,
 };

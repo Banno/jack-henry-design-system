@@ -1,5 +1,11 @@
 # @jack-henry/jh-elements
 
+## 2.7.1
+
+### Patch Changes
+
+- [#438](https://github.com/Banno/jack-henry-design-system/pull/438) [`d00ae61`](https://github.com/Banno/jack-henry-design-system/commit/d00ae612a3f4f1192a65ca6ec51cc16453f4c0ac) Thanks [@mayabuserde](https://github.com/mayabuserde)! - [Select] Fix an `InvalidStateError` thrown when a `jh-select` is removed from the DOM while its menu is open.
+
 ## 2.7.0
 
 ### Minor Changes

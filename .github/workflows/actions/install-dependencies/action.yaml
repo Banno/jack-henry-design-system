@@ -10,8 +10,6 @@ runs:
   steps:
     - name: Install PNPM
       uses: pnpm/action-setup@v6
-      with:
-        version: 9.15.9
 
     - name: Install Nodejs
       uses: actions/setup-node@v6

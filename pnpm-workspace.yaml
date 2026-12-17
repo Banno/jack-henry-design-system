@@ -7,3 +7,6 @@ packages:
 - 'packages/jh-tokens'
 - 'packages/jh-icons'
 - 'packages/jh-datasets'
+
+# Only install package versions published at least 5 days ago (in minutes).
+minimumReleaseAge: 7200

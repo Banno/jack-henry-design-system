@@ -461,7 +461,7 @@ export class JhSelect extends JhInput {
     this.#searchTerm = null;
     this.#applyFilter('');
     clearTimeout(this.#timer);
-    if (this.#menuContainer) {
+    if (this.#menuContainer?.isConnected) {
       this.#menuContainer.togglePopover(false);
     }
     document.removeEventListener('click', this.#boundDocumentClick, true);

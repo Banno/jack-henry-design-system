@@ -14,7 +14,7 @@ import * as stories from './avatar.stories.js';
 
 <hr />
 
-*Introduce the component*
+An avatar visually represents a person or business. It can display an image, initials, or an icon.
 
 ## Usage
 
@@ -24,35 +24,59 @@ Import the `<jh-avatar>` component:
 import '@jack-henry/jh-elements/components/avatar/avatar.js';
 ```
 
-To use `<jh-avatar>`: *can include details about slot or anything relevant. Keep this short as it is just a code snippet to get the author started.* 
+To use `<jh-avatar>`, set the desired properties and slotted content as needed.
 
 ```html
-//code snippet goes here
+<jh-avatar initials="JA" accessible-label="Jane Doe"></jh-avatar>
 ```
 
-## Unique Details
-*Identify anything the author needs to know about this component. This can be broken out per section as needed. Ex. Behaviors, Layouts, Interactivity etc.*
+## Layout
+
+The avatar automatically selects what to display based on the properties that are set:
+
+1. **Image**: displayed when `src` is set. The image is centered and scales proportionally to fill the avatar. Any overflow is cropped by the avatar's border radius. If the image fails to load, the avatar falls back to initials or the icon.
+2. **Initials**: displayed when `initials` is set and no image is available.
+3. **Icon**: displayed when neither an image nor initials are available. Will render fallback icon if no icon is slotted. 
+
+## Initials
+
+- Up to two characters are displayed. Any additional characters are dropped without an ellipsis or other truncation indicator.
+- When `size="x-small"`, only one character is displayed.
+- The avatar has no opinion about which characters are selected; it takes the first characters of the string. For example, `initials="Jane Doe"` displays "JA". To display "JD", pass `initials="JD"`.
+
+## Interactivity
+
+Avatars are not interactive by default. Hover, focus, and active states are displayed only when the avatar is interactive:
+
+- Set `href` to render the avatar as a hyperlink. `href` takes precedence over `actionable`.
+- Set `actionable` to render the avatar as a button so actions can be assigned to it. Do not use `actionable` to link to a page.
 
 ## Accessibility
 
 This component satisfies [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA success criteria. 
 The following success criteria are of concern:
 
-- *[WCAG 1.1.1 Non-text Content](https://www.w3.org/TR/WCAG22/#non-text-content): All non-text content that is presented to the user has a text alternative that serves the equivalent purpose.*
+- [WCAG 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html): All non-text content that is presented to the user has a text alternative that serves the equivalent purpose.
+- [WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html): All functionality of the content is operable through a keyboard interface.
+- [WCAG 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html): The purpose of each link can be determined from the link text alone or together with its programmatically determined link context.
+- [WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html): Any keyboard operable user interface has a mode of operation where the keyboard focus indicator is visible.
+- [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html): For all user interface components, the name and role can be programmatically determined.
 
 ### What we provide
 
-*Highlight built-in accessibility features and reference any WCAG guideline(s) it satisfies.*
+- To satisfy [WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), interactive avatars render a native link (`href`) or button (`actionable`) so they can be reached and activated with a keyboard.
+- To satisfy [WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html), interactive avatars display a focus indicator when they receive keyboard focus.
+- To satisfy [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), `accessible-label` is applied as the accessible name of the link or button. On non-interactive avatars, it is applied along with `role="img"`.
+- The image is rendered with an empty `alt` so its description comes from `accessible-label` and is not announced twice.
 
 ### Author Guidance
 
-*Highlight accessibility considerations that authors need to take into account to effectively ensure the component can be made accessible. These are features that we have either not built-in or exposed for the author to use. Reference all WCAG guidelines that the features satisfy.*
+- To satisfy [WCAG 1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html), set `accessible-label` to describe who or what the avatar represents, for example the person's full name. If the avatar is decorative because the name is displayed next to it, omit `accessible-label` and the avatar will not be announced.
+- To satisfy [WCAG 2.4.4 Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html) and [WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html), always set `accessible-label` when using `href` or `actionable`, and describe the destination or action (for example, "View Emma Lopez's profile").
 
 ## Component API
 
-*Include any special instructions for example:*
-
-For boolean attributes, true indicates that the attribute has been set without a value: `<jh-avatar add-relevant-boolean></jh-avatar>`. While false indicates the attribute does not exist in the DOM: `<jh-avatar></jh-avatar>`.
+For boolean attributes, true indicates that the attribute has been set without a value: `<jh-avatar actionable></jh-avatar>`. While false indicates the attribute does not exist in the DOM: `<jh-avatar></jh-avatar>`.
 
 <ArgTypes />
 

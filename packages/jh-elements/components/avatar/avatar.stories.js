@@ -100,7 +100,7 @@ Overview.argTypes = {
 export const Playground = { render: (args) => html`
   <jh-avatar
     accessible-label=${ifDefined(args['accessible-label'])}
-    ?accessible-disabled=${args['accessible-disabled']}
+    accessible-disabled=${args['accessible-disabled']}
     ?actionable=${args.actionable}
     ?disabled=${args.disabled}
     href=${ifDefined(args.href)}
@@ -117,7 +117,7 @@ Playground.args = {
   'accessible-disabled': false,
   actionable: false,
   disabled: false,
-  initials: 'EL',
+  initials: null,
   size: 'medium',
   type: 'person',
   href: null,

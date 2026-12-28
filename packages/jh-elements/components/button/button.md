@@ -32,7 +32,6 @@ Lets a user initiate a specific action.
 - `secondary` only sits next to a `primary` (cancel beside save). On its own it reads as the main action and shouldn't.
 - `tertiary` where a border would be visual noise: inline in dense lists, inside cards, in table cells.
 - `danger` only for destructive, hard-to-undo actions (delete, remove, revoke). Not for "stop" or "cancel".
-- `tone` colors a primary, secondary, or tertiary button: `brand` (the default), `neutral`, or `danger`. `appearance="danger"` and `appearance="neutral"` already carry their color, so `tone` leaves them as they are.
 - `size="medium"` unless the container forces otherwise. `x-small` exists only for nesting inside other components such as `jh-input`; never place it on its own.
 - The manifest default is still `secondary` for compatibility. Set `appearance` explicitly on every button.
 
@@ -56,7 +55,7 @@ Lets a user initiate a specific action.
 
 ## Style hooks
 
-Hooks are listed in the manifest under `cssProperties`. Most are named `--jh-button-<zone>-<property>-<appearance>-<state>`. A primary, secondary, or tertiary button with `tone="neutral"` or `tone="danger"` adds the tone: `--jh-button-<zone>-<property>-<appearance>-<tone>-<state>`.
+Hooks are listed in the manifest under `cssProperties`. Most are named `--jh-button-<zone>-<property>-<appearance>-<state>`.
 
 | Zone | Lane | Notes |
 |---|---|---|
@@ -66,7 +65,7 @@ Hooks are listed in the manifest under `cssProperties`. Most are named `--jh-but
 | progress (`--jh-button-progress-*`) | tune | Only visible while `pending`. |
 | `--jh-button-border-radius`, `--jh-button-size` | tune | Size change must keep the 24px target minimum. |
 | `--jh-button-opacity-disabled` | tune | |
-| appearance, tone, size, block | mechanism | Change via the attribute, not by restyling. |
+| appearance, size, block | mechanism | Change via the attribute, not by restyling. |
 | padding, font, focus ring, internal layout | fixed | No hook; do not override internals. |
 
 ## Do not
@@ -78,5 +77,4 @@ Hooks are listed in the manifest under `cssProperties`. Most are named `--jh-but
 - Do not use `x-small` outside another component.
 - Do not use `href` for non-navigation actions.
 - Do not use `danger` for cancel, close, or stop.
-- Do not set `tone` to recolor `appearance="danger"` or `appearance="neutral"`. Those appearances already include their color.
 - Do not ship an icon-only button without `accessible-label`.

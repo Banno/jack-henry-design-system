@@ -17,7 +17,7 @@ Read these before writing any code that uses or changes a component. Do not infe
 | Component API (attributes, properties, slots, events, CSS custom properties, deprecations) | `packages/jh-elements/custom-elements.json` | Generated. Never edit by hand. |
 | Component intent (purpose, when to use, when not to, composition, accessibility, style-hook zones) | `packages/jh-elements/components/<name>/<name>.md` | Handwritten. One per component. |
 | Design tokens, resolved per theme | `packages/jh-tokens/platforms/json/json-flat/jh-theme-light.json` and `jh-theme-dark.json` | Generated. Every token has `token`, `value` (alias target), `computedValue`, `description`, `deprecated`. |
-| Token definitions (source) | `packages/jh-tokens/tokens/{global,alias,light,dark}/*.json` | Handwritten DTCG-style JSON, built with Style Dictionary. |
+| Token definitions (source) | `packages/jh-tokens/tokens/{primitive,semantic,light,dark}/*.json` | Handwritten DTCG-style JSON, built with Style Dictionary. |
 | Icons | `packages/jh-icons/icons-svg/` (source) and `icons-wc/` (generated `jh-icon-*` elements) | Generated from SVG. |
 | Storybook docs | `packages/jh-elements/components/<name>/<name>.mdx` | Human-facing. Not a contract; do not rely on it for API facts. |
 | Release rules | `docs/release-guide.md` | |

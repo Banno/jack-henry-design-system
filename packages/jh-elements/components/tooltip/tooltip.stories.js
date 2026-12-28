@@ -61,6 +61,43 @@ const disabledControls = {
   'flip-disabled': { control: { disable: true } },
 };
 
+export const DisconnectAndReconnect = {
+  render: () => html`
+    <jh-tooltip>
+      <button>Focus to show tooltip</button>
+      <span slot="jh-tooltip-content">Tooltip content</span>
+    </jh-tooltip>
+  `,
+  play: async ({ canvasElement }) => {
+    const tooltip = canvasElement.querySelector('jh-tooltip');
+    await tooltip.updateComplete;
+    const trigger = tooltip.querySelector('button');
+    const panel = tooltip.shadowRoot.querySelector('.content');
+
+    trigger.focus();
+    await tooltip.updateComplete;
+    if (!panel.matches(':popover-open')) throw new Error('Expected the focused tooltip to open.');
+
+    tooltip.remove();
+    await tooltip.updateComplete;
+    if (tooltip.open) throw new Error('Expected the disconnected active tooltip to close.');
+
+    tooltip.open = true;
+    await tooltip.updateComplete;
+    canvasElement.append(tooltip);
+    await tooltip.updateComplete;
+    if (!panel.matches(':popover-open')) throw new Error('Expected the tooltip to reopen after reconnecting.');
+
+    tooltip.open = false;
+    await tooltip.updateComplete;
+    if (panel.matches(':popover-open')) throw new Error('Expected the reconnected tooltip to close.');
+  },
+};
+
+DisconnectAndReconnect.argTypes = {
+  ...disabledControls,
+};
+
 export default {
   component: 'jh-tooltip',
   title: 'Components/Tooltip',

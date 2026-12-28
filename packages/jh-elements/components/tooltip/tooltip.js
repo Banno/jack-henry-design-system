@@ -322,6 +322,7 @@ export class JhTooltip extends JhElement {
   //calls getPlacement() whenever the tooltip is updated, including manually opened with 'open' property.
   /** @protected */
   updated(changedProperties) {
+    if (!this.isConnected) return;
     if (changedProperties.has('open')) {
       this.shadowRoot.querySelector('.content').togglePopover(this.open);
       if (this.open) {

@@ -57,7 +57,7 @@ Hooks are listed in the manifest under `cssProperties`. Select has its own set, 
 | field (`--jh-select-input-field-color-background`, `--jh-select-input-field-color-border-*`, `--jh-select-input-field-border-radius`, `--jh-select-input-color-focus`) | tune | Keep in step with `--jh-input-field-*` so selects and inputs match in a form. |
 | text (`--jh-select-label-color-text`, `--jh-select-value-color-text`, `--jh-select-helper-color-text`, `--jh-select-error-color-text`, `--jh-select-required-color-text`, `--jh-select-optional-color-text`, `--jh-select-no-results-color-text`) | tune | |
 | icon (`--jh-select-icon-color-fill`) | tune | |
-| menu (`--jh-select-menu-color-background`, `--jh-select-menu-border-radius`, `--jh-select-menu-shadow`, `--jh-select-menu-space-padding`, `--jh-select-menu-size-*`, `--jh-select-menu-z-index`) | tune | Background should be a raised `container` token. |
+| menu (`--jh-select-menu-color-background`, `--jh-select-menu-border-radius`, `--jh-select-menu-shadow`, `--jh-select-menu-space-padding`, `--jh-select-menu-size-*`) | tune | Background should be a raised `container` token. |
 | item (`--jh-select-item-color-background-*`, `--jh-select-item-color-border-selected`, `--jh-select-item-color-focus`, `--jh-select-item-color-text`, `--jh-select-item-icon-color-fill`, `--jh-select-item-size-height`, `--jh-select-item-space-padding-*`) | tune | Keep in step with `--jh-list-item-*`. |
 | `--jh-select-opacity-disabled` | tune | |
 | searchable, custom values, menu position | mechanism | Change via the attribute. |

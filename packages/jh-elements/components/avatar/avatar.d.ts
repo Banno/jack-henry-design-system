@@ -20,7 +20,7 @@
  * @cssprop --jh-avatar-color-text - The initials text color. Defaults to `--jh-color-content-on-primary-enabled`.
  * @cssprop --jh-avatar-initials-font-size - The initials font size. Defaults to `--jh-font-size-300` when x-small, `--jh-font-size-350` when small, `--jh-font-size-500` when medium, `--jh-font-size-700` when large, and `--jh-font-size-800` when x-large.
  * @cssprop --jh-avatar-icon-color-fill - The icon color. Defaults to `--jh-color-content-on-primary-enabled`.
- * @cssprop --jh-avatar-icon-size - The icon width and height. Defaults to `--jh-icon-size-small` (`size="medium"`).
+ * @cssprop --jh-avatar-icon-size - The icon width and height. Defaults to `--jh-dimension-400` when x-small and small, `--jh-dimension-500` when medium, `--jh-dimension-600` when large, and `--jh-dimension-900` when x-large.
  * @cssprop --jh-avatar-opacity-disabled - The avatar opacity when disabled. Defaults to `--jh-opacity-disabled`.
  *
  * @slot jh-avatar-icon - Use to insert a custom icon. Defaults to a user icon when `type="person"` and a store icon when `type="business"`.

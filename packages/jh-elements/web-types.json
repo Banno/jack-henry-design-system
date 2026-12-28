@@ -7631,7 +7631,7 @@
         },
         {
           "name": "--jh-avatar-icon-size",
-          "description": "The icon width and height. Defaults to `--jh-icon-size-small` (`size=\"medium\"`)."
+          "description": "The icon width and height. Defaults to `--jh-dimension-400` when x-small and small, `--jh-dimension-500` when medium, `--jh-dimension-600` when large, and `--jh-dimension-900` when x-large."
         },
         {
           "name": "--jh-avatar-opacity-disabled",
